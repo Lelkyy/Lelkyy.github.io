@@ -100,7 +100,12 @@
       const i = items.findIndex((x) => "#" + x.id === location.hash);
       if (i < 0) return;
       show(i);
-      if (wide.matches) work.scrollIntoView({ behavior: "instant" });
+      /* the browser also jumps to the address by itself, sometimes later than
+         this, so make its landing place the same one */
+      const top = (el) => el.getBoundingClientRect().top;
+      const pad = parseFloat(getComputedStyle(work).scrollMarginTop) || 0;
+      items[i].style.scrollMarginTop = wide.matches ? `${top(items[i]) - top(work) + pad}px` : "";
+      (wide.matches ? work : items[i]).scrollIntoView({ behavior: "instant" });
     }
 
     work.classList.add("is-live");
@@ -111,25 +116,12 @@
     arrive();
     window.addEventListener("load", arrive, { once: true });
 
-    new IntersectionObserver(async ([e], o) => {
-      if (!e.isIntersecting) return;
-      o.disconnect();
-      if (!wide.matches) {
-        homes.forEach((h, i) => {
-          new IntersectionObserver(async ([x], oo) => {
-            if (!x.isIntersecting) return;
-            oo.disconnect();
-            const f = Dust.frame(h);
-            if (f && (await Dust.load(pictures[i]))) f.show(pictures[i], { gather: true, secs: 1.4 });
-          }, { threshold: 0.2 }).observe(h);
-        });
-        return;
-      }
-      await Dust.load(pictures[on]);
-      const f = Dust.frame(screen);
-      if (f) { drawn = true; f.show(pictures[on], { gather: true, secs: 1.8 }); }
-      pictures.forEach((p) => Dust.load(p));
-    }, { threshold: 0.12 }).observe(work);
+    if (wide.matches) {
+      Dust.arrive(screen, () => pictures[on], () => {
+        drawn = true;
+        pictures.forEach((p) => Dust.load(p));
+      });
+    } else homes.forEach((h, i) => Dust.arrive(h, () => pictures[i]));
   })();
 
   /* ---------- the address ---------- */

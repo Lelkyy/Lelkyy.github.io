@@ -8,6 +8,11 @@
  * in from each side that reaches, as a fraction of the picture. A picture
  * leaves by coming apart from right to left, and arrives by the reverse.
  *
+ * Pictures you scroll to are not on a clock. How whole one is depends only on
+ * where it stands in the window: it gathers as it rises, as fast as you scroll,
+ * stops when you stop and comes apart again if you go back. Only a change of
+ * picture (the slideshow, picking a project) takes a set time.
+ *
  * The <img> stays in the page for readers, search engines and printers. If
  * WebGL is missing or the visitor asks for less motion, the stylesheet fades
  * the same edges with a mask and the pictures simply swap.
@@ -22,7 +27,7 @@
   uniform vec4 uEdge;
   uniform float uCell, uDpr, uP, uTime, uErode, uSlant;
   varying vec2 vCell;
-  varying float vA, vGrain;
+  varying float vA, vGrain, vSize;
   float hash(vec2 q) { q = fract(q * vec2(.1031, .1030)); q += dot(q, q.yx + 33.33); return fract((q.x + q.y) * q.x); }
   float noise(vec2 q) {
     vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f);
@@ -32,35 +37,59 @@
     vec2 g = (a + .5) / uGrid;
     vec2 q = a * uCell;
     float h = hash(a + 7.), h2 = hash(a.yx + 91.);
-    float rough = noise(q * .012) * .55 + noise(q * .05) * .3 + h * .15;
 
-    /* how far past the solid part of the picture this cell is: 0 in, 1 gone */
+    /* how near the edge this cell is, 0 inside to 1 at the border. The line is
+       bent by slow noise so it never runs straight */
     vec4 w = uEdge;
     w.w += uSlant * (1. - g.x) + uErode;
     vec4 side = vec4(g.x, g.y, 1. - g.x, 1. - g.y);
-    vec4 d4 = (1. - side / max(w, .0001)) * step(.0001, w);
-    float d = clamp(max(max(d4.x, d4.y), max(d4.z, d4.w)), 0., 1.);
-    float loose = d <= 0. ? 0. : smoothstep(.22, .98, d + (rough - .5) * .75 * smoothstep(0., .25, d));
+    float bend = (noise(q * .007) - .5) * .75 + (noise(q * .023 + 9.) - .5) * .35;
+    vec4 far = side / max(w, .0001);
+    /* no bend at the very border, so nothing is left there to be cut off */
+    vec4 d4 = clamp((1. - far + bend * smoothstep(1.3, .6, far) * smoothstep(0., .45, far)) * step(.0001, w), 0., 1.);
+    float d = max(max(d4.x, d4.y), max(d4.z, d4.w));
 
-    /* loose cells stream away and are replaced */
-    float ph = fract(h + uTime * (.05 + .05 * h2));
-    float out1 = loose * (.12 + ph * .9);
-    float a1 = (1. - smoothstep(.5, .97, loose)) * mix(1., sin(3.14159 * ph), smoothstep(.02, .3, loose));
+    /* each grain lets go at its own moment, so the picture thins like sand:
+       a few pinholes first, then more gap than picture, then nothing */
+    float hold = mix(h, noise(q * .045 + 30.), .3);
+    float loose = smoothstep(hold * .78, hold * .78 + .22, d) * step(.001, d);
 
-    /* the whole picture leaving: a ragged front from right to left */
-    float order = (1. - g.x) * .62 + rough * .38;
-    float t = clamp((uP * 1.55 - order) / .55, 0., 1.);
+    /* grains that have let go stream off and are replaced */
+    float ph = fract(h2 + uTime * (.045 + .05 * h));
+    float out1 = loose * ph;
+    float a1 = mix(1., smoothstep(0., .12, ph) * (1. - smoothstep(.35, 1., ph)) * (1. - .55 * d), loose);
+
+    /* the whole picture leaving: the same thing, as a wide front from right to left */
+    float order = (1. - g.x) * .56 + noise(q * .009 + 60.) * .2 + hold * .24;
+    float t = clamp((uP * 1.6 - order) / .6, 0., 1.);
     float out2 = t * t * (3. - 2. * t);
-    float a2 = 1. - smoothstep(.35, 1., t);
+    float a2 = 1. - smoothstep(.3, 1., t);
 
-    vec2 swirl = vec2(noise(q * .008 + uTime * .11), noise(q * .008 + 40. - uTime * .09)) - .5;
+    /* away from whichever side it left, along the wind, in slow curls */
+    vec2 away = vec2(d4.z - d4.x, d4.w - d4.y);
+    vec2 swirl = vec2(noise(q * .006 + uTime * .1), noise(q * .006 + 40. - uTime * .08)) - .5;
+    float reach = length(uWind);
     vec2 pos = uPos + (a + .5) * uCell;
-    pos += (uWind * (.35 + h) + swirl * length(uWind) * 1.5) * (out1 * .55 + out2);
+    pos += (away * reach * .5 + uWind * .35 + swirl * reach * .7) * (.35 + .65 * h) * out1;
+    pos += (uWind * (.35 + h) + swirl * reach * 1.5) * out2;
 
+    /* knock the grains off their grid, or the holes line up in rows */
+    float nudge = max(smoothstep(0., .3, d), smoothstep(0., .15, t));
+    pos += (vec2(hash(a + 23.), hash(a.yx + 57.)) - .5) * uCell * 1.5 * nudge;
+
+    /* square cells tile the solid part. From the first sign of an edge they are
+       round and just big enough to overlap, so no corner ever shows */
+    float gone = max(loose * (.35 + .65 * ph), t);
+    vGrain = max(smoothstep(0., .04, d), smoothstep(0., .02, t));
+    vSize = mix(1., mix(1.5 + .6 * nudge, .3 + .45 * h * h, smoothstep(0., .7, gone)), vGrain);
     vCell = a;
-    vA = a1 * a2;
-    vGrain = smoothstep(0., .08, max(loose, t));
-    gl_PointSize = max(uCell * uDpr * (1. - .55 * max(loose, t)), 1.);
+    /* thin out before the canvas ends, on the sides that crumble */
+    vec4 room = vec4(pos, uRes - pos) / 56.;
+    vec4 thin = mix(vec4(1.), smoothstep(0., 1., room - h * .5), step(.0001, w));
+    float keep = min(min(thin.x, thin.y), min(thin.z, thin.w));
+    vSize *= mix(1., mix(.35, 1., keep), vGrain);
+    vA = a1 * a2 * smoothstep(0., .25, keep);
+    gl_PointSize = max(uCell * uDpr * vSize, 1.);
     vec2 c = pos / uRes * 2. - 1.;
     gl_Position = vA <= .004 ? vec4(2., 2., 0., 1.) : vec4(c.x, -c.y, 0., 1.);
   }`;
@@ -70,14 +99,13 @@
   uniform vec2 uSpan;
   uniform vec4 uCrop;
   varying vec2 vCell;
-  varying float vA, vGrain;
+  varying float vA, vGrain, vSize;
   void main() {
-    vec2 q = (vCell + gl_PointCoord) / uSpan;
+    vec2 q = (vCell + .5 + (gl_PointCoord - .5) * vSize) / uSpan;
     vec2 uv = uCrop.xy + q * uCrop.zw;
     if (q.x > 1. || q.y > 1. || uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) discard;
-    /* a cell in the picture is square, so they tile; a loose one is a round grain */
-    float round_ = 1. - smoothstep(.3, .5, length(gl_PointCoord - .5));
-    gl_FragColor = vec4(texture2D(uTex, uv).rgb, 1.) * vA * mix(1., round_, vGrain);
+    float grain = 1. - smoothstep(.36, .5, length(gl_PointCoord - .5));
+    gl_FragColor = vec4(texture2D(uTex, uv).rgb, 1.) * vA * mix(1., grain, vGrain);
   }`;
   const NAMES = ["uRes", "uPos", "uGrid", "uWind", "uEdge", "uCell", "uDpr", "uP", "uTime", "uErode", "uSlant", "uCrop", "uSpan"];
 
@@ -115,6 +143,7 @@
       this.erode = 0;
       this.now = null;      /* the picture showing */
       this.gone = null;     /* the one leaving */
+      this.byScroll = false;
       this.clock = Math.random() * 20;
       this.seen = false;
       this.running = false;
@@ -169,8 +198,8 @@
         crop = [(1 - uw) * pos[0], (1 - vh) * pos[1], uw, vh];
       }
       /* cells are whole device pixels: anything else leaves hairlines */
-      const most = window.innerWidth < 700 ? 42000 : 120000;
-      const cell = Math.ceil(Math.max(2.5, Math.sqrt((w * h) / most)) * dpr) / dpr;
+      const most = window.innerWidth < 700 ? 70000 : 200000;
+      const cell = Math.ceil(Math.max(2, Math.sqrt((w * h) / most)) * dpr) / dpr;
       const snap = (v) => Math.round(v * dpr) / dpr;
       Object.assign(s, { cell, cols: Math.ceil(w / cell), rows: Math.ceil(h / cell), x: snap(x - this.at.left), y: snap(y - this.at.top), pw: w, ph: h, crop });
     }
@@ -220,7 +249,14 @@
         const dt = Math.min((t - last) / 1000, 0.05);
         last = t;
         this.clock += dt;
-        [this.now, this.gone].forEach((s) => {
+        if (this.byScroll) {
+          /* a wheel moves in steps, so follow it closely rather than exactly */
+          const s = this.now;
+          s.to = this.apart();
+          s.p += (s.to - s.p) * (1 - Math.exp(-dt * 16));
+          if (Math.abs(s.to - s.p) < 0.002) s.p = s.to;
+        }
+        [this.byScroll ? null : this.now, this.gone].forEach((s) => {
           if (!s || s.to === s.p) return;
           s.p = s.to > s.p ? Math.min(s.p + dt / s.secs, s.to) : Math.max(s.p - dt / s.secs, s.to);
         });
@@ -235,11 +271,24 @@
       requestAnimationFrame(step);
     }
 
-    /* put img in the frame; whatever was there blows away */
-    show(img, { secs = 2, gather = false } = {}) {
+    /* 1 as the frame comes in at the foot of the window, 0 once it has risen
+       far enough to be looked at, or as far as the page can scroll */
+    apart() {
+      const r = this.host.getBoundingClientRect(), vh = window.innerHeight;
+      const left = document.documentElement.scrollHeight - vh - window.scrollY;
+      const risen = vh - r.top;
+      const need = Math.max(Math.min(r.height * 0.9, vh * 0.7, risen + left), 1);
+      return 1 - Math.min(Math.max(risen / need, 0), 1);
+    }
+
+    /* put img in the frame; whatever was there blows away in secs.
+       byScroll hands the frame's own coming and going to the scroll position */
+    show(img, { secs = 2, byScroll = this.byScroll } = {}) {
       if (this.now && this.now.img === img) return;
+      const first = !this.now;
       if (this.now) this.gone = Object.assign(this.now, { to: 1, secs });
-      this.now = { img, p: gather ? 1 : 0, to: 0, secs };
+      this.byScroll = byScroll;
+      this.now = { img, p: !byScroll ? 0 : first ? 1 : this.apart(), to: 0, secs };
       this.measure();
       this.paint();
       this.host.classList.add("is-dust");
@@ -273,18 +322,23 @@
     },
   };
 
-  /* every frame on the page that nothing else drives: solid if it is there
-     when the page opens, gathered out of dust if you scroll to it */
-  document.querySelectorAll("[data-dust]:not([data-driven])").forEach((host) => {
-    const img = host.querySelector("img");
-    const first = host.getBoundingClientRect().top < window.innerHeight;
+  /* load a picture before it is reached, then leave it to the scroll. One that
+     is mostly in view when the page opens is simply there. */
+  window.Dust.arrive = (host, img, ready) => {
+    const r = host.getBoundingClientRect();
+    const open = window.scrollY < 10 && r.top + r.height * 0.4 < window.innerHeight;
     const near = new IntersectionObserver(async ([e]) => {
       if (!e.isIntersecting) return;
       near.disconnect();
       const f = Dust.frame(host);
-      if (f && (await Dust.load(img))) f.show(img, { gather: !first, secs: 1.8 });
-    }, { threshold: first ? 0 : 0.15 });
+      if (f && (await Dust.load(img()))) f.show(img(), { byScroll: !open });
+      if (ready) ready();
+    }, { rootMargin: "100% 0px" });
     near.observe(host);
+  };
+
+  document.querySelectorAll("[data-dust]:not([data-driven])").forEach((host) => {
+    Dust.arrive(host, () => host.querySelector("img"));
   });
 
   /* scrolling a page's opening photograph away wears it down */

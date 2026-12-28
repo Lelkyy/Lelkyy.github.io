@@ -68,10 +68,11 @@
   .work-item { padding: var(--space-xl) var(--gutter) var(--space-2xl); background: var(--ground); color: var(--on); --color-focus: var(--on); }
   .work-item h3 { margin-bottom: var(--space-md); font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1; }
   .screen { display: none; }
-  .work-item figure { width: fit-content; }
+  /* the space is kept before the picture loads, so the page never jumps */
+  .work-item figure { width: min(100%, 60svh * var(--ratio)); aspect-ratio: var(--ratio); }
   .work-item figure.is-dust img { visibility: hidden; }
   .work-item .dust { inset: -10% -6% -10% -4%; width: 110%; height: 120%; }
-  .work-item figure img { width: auto; max-height: 60svh; }
+  .work-item figure img { width: 100%; height: 100%; }
   .item-text { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
 }
 
