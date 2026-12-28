@@ -1,6 +1,6 @@
 /* Hallmark · shape: Boxes on photographs · genre: editorial · theme: custom
  * colour: Sanzo Wada, A Dictionary of Color Combinations, no. 338 · display: Bespoke Slab · body: Switzer
- * signature: every picture crumbles to dust at its edges and blows into the next; boxes keep to the left edge, round where they meet the picture */
+ * signature: every picture crumbles to dust at its edges and blows into the next; boxes keep to the left edge, with one round corner cut into the picture */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, the boxes repeat one shape on purpose */
 
 :root {
@@ -37,8 +37,8 @@
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 1360px; --gutter: 56px; --gap-columns: 40px;
   --head-h: 64px;
-  --radius: 3px; --radius-card: 3px;
-  --round: clamp(28px, 4vw, 60px);   /* a box corner that lies on a photograph */
+  --radius: 0; --radius-card: 3px; /* playing cards */
+  --round: clamp(28px, 4vw, 60px);   /* the one corner of a box that cuts into a photograph */
   --z-raised: 10; --z-nav: 300; --z-panel: 400; --z-skip: 600;
 
   /* names the older scripts' styles read */
@@ -248,7 +248,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .egg { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); width: 124px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer; }
 .egg-stack { position: absolute; inset: 0; }
-.egg-card { position: absolute; display: flex; flex-direction: column; justify-content: space-between; width: 38px; height: 54px; padding: var(--space-2xs); border: 1px solid var(--color-page); border-radius: var(--radius); background: var(--color-accent); color: transparent; font-family: var(--font-display); font-size: 0.75rem; line-height: 1; transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.egg-card { position: absolute; display: flex; flex-direction: column; justify-content: space-between; width: 38px; height: 54px; padding: var(--space-2xs); border: 1px solid var(--color-page); border-radius: var(--radius-card); background: var(--color-accent); color: transparent; font-family: var(--font-display); font-size: 0.75rem; line-height: 1; transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .egg-suit { text-align: center; font-size: 1rem; }
 .egg.is-dealt .egg-card { border-color: var(--color-ink); background: var(--color-paper-2); color: var(--color-ink); }
 .egg.is-dealt .egg-card.red { color: var(--color-accent-text); }
