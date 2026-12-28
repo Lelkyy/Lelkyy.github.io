@@ -1,6 +1,7 @@
 /* One effect, used for one thing: a picture turning into the next one.
  *
- *   Dust.ready(img)          decode it and put it on the graphics card early
+ *   Dust.ready(img)          fetch, decode and put it on the graphics card;
+ *                            resolves to false if the picture never arrived
  *   Dust.leave(img, opts)    blow img away, right to left, wind to the right
  *
  * The next picture is ordinary HTML and is already in place underneath, so
@@ -181,9 +182,10 @@
   window.Dust = {
     async ready(img) {
       img.loading = "eager";
-      try { await img.decode(); } catch (e) { return; }
+      try { await img.decode(); } catch (e) { return false; }
       const s = stageOf(img);
       if (s) s.texture(img);
+      return true;
     },
     leave(img, ms = 1100) {
       const s = stageOf(img);

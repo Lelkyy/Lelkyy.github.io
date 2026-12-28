@@ -9,8 +9,16 @@
     const shots = Array.from(hero.querySelectorAll("[data-place]"));
     const tabs = hero.querySelector(".place-tabs");
     const buttons = Array.from(tabs.querySelectorAll("button"));
-    let on = 0, timer = 0, seen = true;
+    let on = 0, timer = 0, seen = true, wanted = 0;
     tabs.hidden = false;
+
+    /* the second and third photographs are only fetched once the page is up */
+    function fetched(i) {
+      const s = shots[i], img = s.querySelector("img");
+      s.querySelectorAll("source[data-srcset]").forEach((x) => { x.srcset = x.dataset.srcset; delete x.dataset.srcset; });
+      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      return Dust.ready(img);
+    }
 
     function show(i) {
       if (i === on) return;
@@ -25,15 +33,22 @@
     buttons.forEach((b, i) => b.addEventListener("click", async () => {
       clearTimeout(timer);
       timer = -1;
-      await Dust.ready(shots[i].querySelector("img"));
-      show(i);
+      wanted = i;
+      buttons.forEach((x, k) => x.setAttribute("aria-pressed", String(k === i)));
+      /* the photograph on screen stays until the next one has arrived, and a
+         later choice wins over an earlier one that is still loading */
+      const ok = await fetched(i);
+      if (wanted !== i) return;
+      if (ok) show(i);
+      else buttons.forEach((x, k) => x.setAttribute("aria-pressed", String(k === on)));
     }));
 
     /* played once, in order, and it rests on San Diego. Choosing a place, or
        asking for less motion, stops it. */
     function next() {
-      timer = setTimeout(() => {
+      timer = setTimeout(async () => {
         if (!seen || document.hidden) return next();
+        if (!(await fetched(on + 1)) || timer === -1) return;
         show(on + 1);
         if (on < shots.length - 1) next();
       }, 3800);
@@ -41,12 +56,9 @@
     new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.4 }).observe(hero);
     window.addEventListener("load", async () => {
       const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-      for (const s of shots) {
+      for (let i = 0; i < shots.length; i++) {
         await new Promise((r) => idle(r));
-        s.querySelectorAll("source").forEach((x) => x.dataset.srcset && (x.srcset = x.dataset.srcset));
-        const img = s.querySelector("img");
-        if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-        await Dust.ready(img);
+        await fetched(i);
       }
       if (timer === 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) next();
     });
@@ -59,7 +71,7 @@
     const links = Array.from(work.querySelectorAll(".chooser a"));
     const items = Array.from(work.querySelectorAll(".work-item"));
     const wide = window.matchMedia("(min-width: 961px)");
-    let on = 0;
+    let on = 0, pick = 0;
 
     function show(i) {
       if (i === on || i < 0) return;
@@ -76,8 +88,10 @@
       a.addEventListener("click", async (e) => {
         if (!wide.matches) return;
         e.preventDefault();
-        await Dust.ready(items[i].querySelector("img"));
-        show(i);
+        /* the words should not wait long for a picture */
+        pick = i;
+        await Promise.race([Dust.ready(items[i].querySelector("img")), new Promise((r) => setTimeout(r, 400))]);
+        if (pick === i) show(i);
         history.replaceState(null, "", a.hash);
       });
       a.addEventListener("keydown", (e) => {
