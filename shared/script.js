@@ -393,11 +393,8 @@ function initProjects() {
     small.append(".");
   }
 
-  /* rows that are filtered out blow away; the rest close up underneath */
   function apply(filter, first) {
     if (!buttons.some((b) => b.dataset.filter === filter)) filter = "all";
-    const leaving = cards.filter((c) => !c.hidden && filter !== "all" && c.dataset.cat !== filter);
-    if (!first && window.Dust) leaving.forEach((c, i) => Dust.crumble(c, { ms: 1000, delay: Math.min(i, 6) * 40, cell: 4 }));
     cards.forEach((c) => (c.hidden = !(filter === "all" || c.dataset.cat === filter)));
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
     if (!first) history.replaceState(null, "", filter === "all" ? location.pathname : "#" + filter);

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Leonid Elkin</title>
     <meta name="description" content="Leonid Elkin studies AI at UC San Diego and builds software and radios: a live map of the drone war, a chess extension, a naval game, two papers and a CanSat that flew." />
-    <meta name="theme-color" content="#d7eaea" />
+    <meta name="theme-color" content="#f5f8fc" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Leonid Elkin" />
     <meta property="og:description" content="Leonid Elkin studies AI at UC San Diego and builds software and radios: a live map of the drone war, a chess extension, a naval game, two papers and a CanSat that flew." />
@@ -22,8 +22,8 @@
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
-    <link rel="stylesheet" href="/shared/style.css?v=60" />
-    <link rel="stylesheet" href="/shared/home.css?v=60" />
+    <link rel="stylesheet" href="/shared/style.css?v=61" />
+    <link rel="stylesheet" href="/shared/home.css?v=61" />
 </head>
 
 <body class="home">
@@ -45,116 +45,109 @@
     </header>
 
     <main id="main">
-        <section class="shore hero">
-            <div class="shore-sky">
-                <div class="wrap">
-                    <div class="intro">
-                        <p class="lede">I study AI at UC San Diego and build software and radios.</p>
-                        <div class="actions">
-                            <a class="btn primary" href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Read my résumé</a>
-                            <a class="btn" href="#work">See my work</a>
-                        </div>
-                    </div>
-                    <h1>Leonid Elkin</h1>
+        <section class="photo hero">
+            <div class="shots" data-dust>
+                <figure data-place="moscow"><picture><source media="(max-width: 900px)" srcset="/previews/panoramas/moscow-city-1200.jpg" /><img src="/previews/panoramas/moscow-city.jpg" alt="Moscow at dusk from Sparrow Hills, the towers of Moscow City lit against the clouds" decoding="async" fetchpriority="high" /></picture></figure>
+                <figure data-place="tonbridge" hidden><picture><source media="(max-width: 900px)" data-srcset="/previews/panoramas/tonbridge-1200.jpg" /><img data-src="/previews/panoramas/tonbridge.jpg" alt="Tonbridge School in Kent: the sandstone front and its gate tower across a striped lawn" decoding="async" /></picture></figure>
+                <figure data-place="san-diego" hidden><picture><source media="(max-width: 900px)" data-srcset="/previews/panoramas/san-diego-1200.jpg" /><img data-src="/previews/panoramas/san-diego.jpg" alt="Geisel Library at UC San Diego, a stepped glass building on concrete arms" decoding="async" /></picture></figure>
+            </div>
+            <div class="place-tabs" role="group" aria-label="Choose a photograph" hidden>
+                <button type="button" aria-pressed="true">Moscow</button>
+                <button type="button" aria-pressed="false">Tonbridge</button>
+                <button type="button" aria-pressed="false">San Diego</button>
+            </div>
+            <div class="plate">
+                <h1>Leonid Elkin</h1>
+                <p class="lede">I study AI at UC San Diego and build software and radios.</p>
+                <div class="actions">
+                    <a class="btn primary" href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Read my résumé</a>
+                    <a class="btn" href="#work">See my work</a>
                 </div>
             </div>
-            <div class="shore-lake"></div>
         </section>
 
-        <section class="work" id="work" aria-label="Selected projects">
-            <div class="stage">
-                <nav class="strip" aria-label="Selected projects">
-                    <ol class="wrap">
-                        <li><a href="#strike-map">Drone Strike Map</a></li>
-                        <li><a href="#movegrade">MoveGrade</a></li>
-                        <li><a href="#penumbra">Penumbra</a></li>
-                        <li><a href="#triton-trails">Triton Trails</a></li>
-                        <li><a href="#cansat">CanSat 2025</a></li>
-                        <li><a href="#bach">Bach Arranger</a></li>
+        <section class="work" id="work" data-tone="ink" aria-label="Selected projects">
+            <div class="wrap">
+                <nav class="chooser" aria-label="Selected projects">
+                    <ol>
+                        <li><a href="#strike-map"><b>Drone Strike Map</b><span>A live map, used by 2,000+ people a month</span></a></li>
+                        <li><a href="#movegrade"><b>MoveGrade</b><span>A chess extension that grades your moves</span></a></li>
+                        <li><a href="#penumbra"><b>Penumbra</b><span>A naval strategy game on itch.io</span></a></li>
+                        <li><a href="#triton-trails"><b>Triton Trails</b><span>Walking directions for UC San Diego</span></a></li>
+                        <li><a href="#cansat"><b>CanSat 2025</b><span>A satellite the size of a drinks can</span></a></li>
+                        <li><a href="#bach"><b>Bach Arranger</b><span>3,445 guitar arrangements, free</span></a></li>
                     </ol>
                 </nav>
-                <div class="panels">
-                    <article class="work-item is-on" id="strike-map">
-                        <div class="item-sky"><div class="wrap">
-                            <h2>Drone Strike Map</h2>
-                            <figure class="shot"><img src="/previews/drone-strike-map.jpg" alt="The Drone Strike Map: one day of reported strikes across Ukraine and Russia, with sources listed at the side" width="960" height="492" loading="lazy" decoding="async" /></figure>
-                        </div></div>
-                        <div class="item-lake"><div class="wrap">
+                <div class="panels" data-dust>
+                    <article class="work-item is-on" id="strike-map" data-tone="ink">
+                        <h3>Drone Strike Map</h3>
+                        <figure><img src="/previews/drone-strike-map.jpg" alt="The Drone Strike Map: one day of reported strikes across Ukraine and Russia, with sources listed at the side" width="960" height="492" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
                             <p class="what">Every reported drone and missile strike in the Russia-Ukraine war, day by day, with the outlet behind each figure. Scrapers read 51 sources in three languages every 30 minutes.</p>
                             <dl><div><dt>Used by</dt><dd>2,000+ people a month</dd></div><div><dt>Built with</dt><dd>Python, Flask, SQLite, Leaflet, LLM extraction</dd></div></dl>
                             <div class="actions">
                                 <a class="btn" href="https://dronestrikemap.com/" target="_blank" rel="noopener">Open the map</a>
                                 <a class="btn" href="/project/">How it works</a>
                             </div>
-                        </div></div>
+                        </div>
                     </article>
-                    <article class="work-item" id="movegrade">
-                        <div class="item-sky"><div class="wrap">
-                            <h2>MoveGrade</h2>
-                            <figure class="shot"><img src="/previews/movegrade.jpg" alt="MoveGrade’s panel calling a chess move a mistake, with the evaluation before and after" width="720" height="640" loading="lazy" decoding="async" /></figure>
-                        </div></div>
-                        <div class="item-lake"><div class="wrap">
+                    <article class="work-item" id="movegrade" data-tone="lawn">
+                        <h3>MoveGrade</h3>
+                        <figure><img src="/previews/movegrade.jpg" alt="MoveGrade’s panel calling a chess move a mistake, with the evaluation before and after" width="720" height="640" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
                             <p class="what">A Chrome extension that grades every chess move on lichess and chess.com as it is played. Stockfish runs inside the extension, next to a book of 3,328 named openings.</p>
                             <dl><div><dt>Built with</dt><dd>JavaScript, WebAssembly, Stockfish 16</dd></div></dl>
                             <div class="actions">
                                 <a class="btn" href="/live/#movegrade">Try it here</a>
                                 <a class="btn" href="/case/?p=movegrade">How it works</a>
                             </div>
-                        </div></div>
+                        </div>
                     </article>
-                    <article class="work-item" id="penumbra">
-                        <div class="item-sky"><div class="wrap">
-                            <h2>Penumbra</h2>
-                            <figure class="shot"><img src="/previews/shellfall.jpg" alt="Penumbra in play: warships on the horizon under a pale moon, with the gun controls below" width="960" height="540" loading="lazy" decoding="async" /></figure>
-                        </div></div>
-                        <div class="item-lake"><div class="wrap">
+                    <article class="work-item" id="penumbra" data-tone="cobalt">
+                        <h3>Penumbra</h3>
+                        <figure><img src="/previews/shellfall.jpg" alt="Penumbra in play: warships on the horizon under a pale moon, with the gun controls below" width="960" height="540" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
                             <p class="what">A naval strategy game. Hold a coastal fortress against a campaign of named capital ships: you lay the guns yourself while the enemy keeps sailing.</p>
                             <dl><div><dt>Built with</dt><dd>Python, PyQt6, OpenGL</dd></div><div><dt>Released on</dt><dd>itch.io</dd></div></dl>
                             <div class="actions">
                                 <a class="btn" href="https://elkyy.itch.io/penumbra" target="_blank" rel="noopener">Play on itch.io</a>
                                 <a class="btn" href="/case/?p=penumbra">How it was made</a>
                             </div>
-                        </div></div>
+                        </div>
                     </article>
-                    <article class="work-item" id="triton-trails">
-                        <div class="item-sky"><div class="wrap">
-                            <h2>Triton Trails</h2>
-                            <figure class="shot"><img src="/previews/triton-trails.jpg" alt="Triton Trails showing a five-minute walk across the UC San Diego campus" width="800" height="500" loading="lazy" decoding="async" /></figure>
-                        </div></div>
-                        <div class="item-lake"><div class="wrap">
+                    <article class="work-item" id="triton-trails" data-tone="gold">
+                        <h3>Triton Trails</h3>
+                        <figure><img src="/previews/triton-trails.jpg" alt="Triton Trails showing a five-minute walk across the UC San Diego campus" width="800" height="500" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
                             <p class="what">Directions for the UC San Diego campus. Add your classes and it tells you when to leave, which door to use and which floor the room is on.</p>
                             <dl><div><dt>My part</dt><dd>Lead, in a team of three</dd></div><div><dt>Built with</dt><dd>TypeScript, React, MapLibre</dd></div></dl>
                             <div class="actions">
                                 <a class="btn" href="/case/?p=triton-trails">How it works</a>
                             </div>
-                        </div></div>
+                        </div>
                     </article>
-                    <article class="work-item" id="cansat">
-                        <div class="item-sky"><div class="wrap">
-                            <h2>CanSat 2025</h2>
-                            <figure class="shot"><img src="/previews/cansat-2025.jpg" alt="The seven members of Team Re-LAACS on the launch site with their rocket and two hand-held antennas" width="960" height="540" loading="lazy" decoding="async" /></figure>
-                        </div></div>
-                        <div class="item-lake"><div class="wrap">
+                    <article class="work-item" id="cansat" data-tone="brick">
+                        <h3>CanSat 2025</h3>
+                        <figure><img src="/previews/cansat-2025.jpg" alt="The seven members of Team Re-LAACS on the launch site with their rocket and two hand-held antennas" width="960" height="540" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
                             <p class="what">A satellite the size of a drinks can, built for the UK CanSat competition. It flew, and its radio reached us on an antenna I made for it.</p>
                             <dl><div><dt>My part</dt><dd>Team lead of seven, payload and radio</dd></div></dl>
                             <div class="actions">
                                 <a class="btn" href="/doc/?f=Documentation%2FTonbridge%20CanSat_ReLAACS_%202024-25%20CDR%20.pdf&amp;t=Team%20Re-LAACS%20Critical%20Design%20Review">Read the design review</a>
                                 <a class="btn" href="/case/?p=cansat-2025">The story</a>
                             </div>
-                        </div></div>
+                        </div>
                     </article>
-                    <article class="work-item" id="bach">
-                        <div class="item-sky"><div class="wrap">
-                            <h2>Bach Arranger</h2>
-                            <figure class="shot whole"><img src="/previews/fuguesplit.jpg" alt="The opening of BWV 544 arranged as tablature for a band of guitars" width="960" height="269" loading="lazy" decoding="async" /></figure>
-                        </div></div>
-                        <div class="item-lake"><div class="wrap">
+                    <article class="work-item" id="bach" data-tone="stone">
+                        <h3>Bach Arranger</h3>
+                        <figure><img src="/previews/fuguesplit.jpg" alt="The opening of BWV 544 arranged as tablature for a band of guitars" width="960" height="269" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
                             <p class="what">Splits Bach’s music into single-note parts for a band of guitars and a bass. 3,445 arrangements are free to download, with sheet music for every player.</p>
                             <dl><div><dt>Built with</dt><dd>Python, PyGuitarPro, MuseScore</dd></div></dl>
                             <div class="actions">
                                 <a class="btn" href="/fuguesplit/">Open the library</a>
                             </div>
-                        </div></div>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -176,34 +169,34 @@
             </div>
         </section>
 
-        <section class="research" id="research" aria-label="Research">
-            <article class="study stars deep">
-                <div class="cluster-band" id="cluster" aria-hidden="true"><canvas></canvas></div>
-                <div class="study-text">
-                    <h2>Do paired stars keep a cluster together?</h2>
-                    <p>My physics paper. I wrote an N-body simulation and ran clusters with 0%, 8%, 16% and 24% of their stars in pairs. More pairs meant a longer life: the cluster above is slowly losing its stars.</p>
-                    <div class="actions">
-                        <a class="btn" href="/doc/?f=Documentation%2FPhysics_investigation%20%282%29.pdf&amp;t=How%20Does%20the%20Primordial%20Binary%20Fraction%20Affect%20the%20Survival%20Time%20of%20an%20Open%20Cluster%20in%20the%20Galactic%20Disk%3F">Read the paper</a>
-                        <a class="btn" href="https://github.com/Lelkyy/N-body-simulation" target="_blank" rel="noopener">See the code</a>
-                    </div>
-                </div>
-            </article>
-            <article class="study curves">
-                <figure><img src="/previews/neural-scaling-laws.jpg" alt="Loss against compute on log axes, one curve for each network trained" width="960" height="599" loading="lazy" decoding="async" /></figure>
-                <div class="study-text">
-                    <h2>How does a neural network scale?</h2>
-                    <p>A 57-page paper on a network library I wrote from scratch in NumPy. Each curve is one model. The best reached 98.51% on MNIST, and the library is on PyPI as elkwork.</p>
+        <section class="research" id="research" aria-labelledby="research-title">
+            <div class="photo">
+                <picture><source media="(max-width: 900px)" srcset="/previews/panoramas/msu-1200.jpg" /><img src="/previews/panoramas/msu.jpg" alt="The main building of Moscow State University under broken cloud" decoding="async" loading="lazy" /></picture>
+                <div class="plate"><h2 id="research-title">Two papers</h2></div>
+            </div>
+            <div class="wrap papers">
+                <article>
+                    <h3>How does a neural network scale?</h3>
+                    <p>57 pages on a neural network library I wrote from scratch in NumPy, trained at many sizes to see what makes it better. The best model reached 98.51% on MNIST. The library is on PyPI as elkwork.</p>
                     <div class="actions">
                         <a class="btn" href="/doc/?f=Documentation%2FInvestigating_neural_scaling_laws.pdf&amp;t=Investigating%20Neural%20Scaling%20Laws%20in%20a%20Multilayer%20Perceptron">Read the paper</a>
                         <a class="btn" href="https://github.com/Lelkyy/Scratch-MLP-implementation" target="_blank" rel="noopener">See the code</a>
                     </div>
-                </div>
-            </article>
+                </article>
+                <article>
+                    <h3>Do paired stars keep a cluster together?</h3>
+                    <p>I wrote an N-body simulation and ran star clusters with 0%, 8%, 16% and 24% of their stars in pairs. The more pairs a cluster began with, the longer it held together.</p>
+                    <div class="actions">
+                        <a class="btn" href="/doc/?f=Documentation%2FPhysics_investigation%20%282%29.pdf&amp;t=How%20Does%20the%20Primordial%20Binary%20Fraction%20Affect%20the%20Survival%20Time%20of%20an%20Open%20Cluster%20in%20the%20Galactic%20Disk%3F">Read the paper</a>
+                        <a class="btn" href="https://github.com/Lelkyy/N-body-simulation" target="_blank" rel="noopener">See the code</a>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <section class="about" id="about" aria-labelledby="about-title">
             <div class="wrap">
-                <figure class="portrait"><img src="/previews/leonid.jpg" alt="My avatar: Porco Rosso in his red plane, giving a thumbs up" width="480" height="479" loading="lazy" decoding="async" /></figure>
+                <figure class="school"><img src="/previews/panoramas/tonbridge-gate.jpg" alt="The drive of Tonbridge School, between two stone beasts on the gateposts" width="1920" height="1010" loading="lazy" decoding="async" /></figure>
                 <div class="about-text">
                     <h2 id="about-title">From a school in Kent to San Diego</h2>
                     <p>I came to UC San Diego from Tonbridge School. Most of what is on this page is written in Python, with JavaScript or TypeScript where it runs in a browser, and I also work with neural networks from scratch, computer vision and radio hardware. I play chess and classical guitar.</p>
@@ -217,7 +210,7 @@
             </div>
         </section>
 
-        <section class="contact deep" id="contact" aria-label="Contact">
+        <section class="contact" id="contact" aria-label="Contact">
             <div class="wrap">
                 <h2><a id="mail" href="mailto:lelkin@ucsd.edu">lelkin@ucsd.edu</a></h2>
                 <div class="actions">
@@ -244,15 +237,13 @@
                 <li><a href="/practice/euler/">Project Euler</a></li>
                 <li><a href="https://www.linkedin.com/in/leonid-elkin-b0b58843b/" target="_blank" rel="noopener">LinkedIn</a></li>
                 <li><a href="https://github.com/Lelkyy" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="/credits/">Photo credits</a></li>
             </ul>
         </div>
     </footer>
-
-    <script src="/shared/dust.js?v=60"></script>
-    <script src="/shared/waterline.js?v=60"></script>
-    <script src="/papers/cluster.js?v=60"></script>
-    <script src="/shared/home.js?v=60"></script>
-    <script src="/shared/nav.js?v=60"></script>
+    <script src="/shared/dust.js?v=61"></script>
+    <script src="/shared/home.js?v=61"></script>
+    <script src="/shared/nav.js?v=61"></script>
 </body>
 
 </html>

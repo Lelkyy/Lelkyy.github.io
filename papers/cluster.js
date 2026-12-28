@@ -4,7 +4,7 @@
  * live in a canvas beside it. A toy: it softens gravity to stay smooth at 60
  * frames a second, where the paper's own code did not. Leapfrog integration,
  * single stars in ice, the primordial binaries of the paper's question in the
- * red of the page and a little larger.
+ * gold of the page and a little larger.
  * Stars that reach escape distance are gone for good and the readout counts
  * them - the band is literally demonstrating the paper's result while you
  * read about it.
@@ -36,7 +36,7 @@
 
   const css = getComputedStyle(document.documentElement);
   const STAR = css.getPropertyValue("--color-sky").trim();
-  const PAIR = css.getPropertyValue("--color-accent").trim();
+  const PAIR = css.getPropertyValue("--color-gold").trim();
 
   let stars = [];
   let escaped = 0;
@@ -155,7 +155,7 @@
   }
 
   function start() {
-    if (running || still || (window.Lake && window.Lake.frozen)) return;
+    if (running || still) return;
     running = true;
     last = performance.now();
     requestAnimationFrame(loop);
@@ -165,10 +165,6 @@
     running = false;
   }
 
-  /* the button that freezes the lake stops the stars too */
-  let visible = false;
-  if (window.Lake) window.Lake.watchers.push((frozen) => (frozen ? stop() : visible && start()));
-
   size();
   deal();
   /* settle a few steps so the first frame already looks like a cluster */
@@ -177,7 +173,7 @@
 
   if (!still && "IntersectionObserver" in window) {
     new IntersectionObserver(
-      (es) => es.forEach((e) => { visible = e.isIntersecting; visible ? start() : stop(); }),
+      (es) => es.forEach((e) => (e.isIntersecting ? start() : stop())),
       { rootMargin: "80px" }
     ).observe(root);
   } else if (!still) {

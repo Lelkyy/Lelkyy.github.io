@@ -6,7 +6,7 @@
   --card-h: 108px;
   --card-face: var(--color-paper-2);
   --card-ink: var(--color-ink);
-  --card-red: var(--color-brick);
+  --card-red: var(--color-accent);
   --card-back: var(--color-accent);
   position: relative;
   overflow: hidden;

@@ -1,35 +1,37 @@
-/* Hallmark · shape: Waterline · genre: editorial · theme: custom · redesign: full · job: hire · idea: "The site is a shoreline: his name and work stand on the line, and what leaves blows away as dust" · vibe: "cold lake, red towers, drifting dust"
- * paper: oklch(92% 0.02 197) · accent: oklch(59% 0.18 37) · display: Bespoke Slab · body: Switzer · hero: the name standing on the waterline, its reflection breaking up · nav: a flat strip of ice, wordmark and five links · footer: the lake bed, contact and links in one band · imagery: his own screenshots and photographs · signature: the reflected name that comes apart under the pointer
- * axes: light/slab/warm · posture: full palette (sky, ice, lake, clay, castle red), from the photograph the owner supplied · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the pinned work stage had to survive short screens; it unpins under 560px tall */
+/* Hallmark · shape: Plate on a photograph · genre: editorial · theme: custom · redesign: full · job: hire · idea: "Three places, one person: the photographs carry the colour and the words sit on a plate cut into them" · vibe: "blue hour, city lights, brick and lawn"
+ * paper: oklch(98% 0.005 255) · accent: oklch(60% 0.18 33) · display: Bespoke Slab · body: Switzer · hero: full photograph of Moscow, Tonbridge or San Diego with the name on a plate · nav: flat bar, wordmark and five links · footer: ink band · imagery: photographs of the three places, his own screenshots · signature: one place turning to dust as the next appears
+ * axes: light/slab/cool · posture: full palette (cobalt, ink, city gold, brick, lawn, stone), read off the photographs · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the dissolve is kept to picture changes only so it always means the same thing */
 
 :root {
-  /* the five swatches, as supplied */
-  --color-sky: #d7eaea;
-  --color-ice: #a3cdd3;
-  --color-lake: #2f8596;
-  --color-clay: #ac8f8b;
-  --color-accent: #d4451c;
+  /* read off the photographs */
+  --color-sky: #f5f8fc;       /* page */
+  --color-ice: #c4d9f1;       /* thin cloud over Moscow */
+  --color-cobalt: #1b57b5;    /* the blue hour; every main action */
+  --color-cobalt-2: #13418a;
+  --color-gold: #f3b13c;      /* street lights */
+  --color-accent: #cf4327;    /* chimney and brick trim */
+  --color-brick: #a93720;
+  --color-lawn: #27603a;      /* Tonbridge */
+  --color-stone: #ebe2cf;     /* the university, Geisel's concrete in sun */
 
-  /* from the same photograph, for text and depth */
   --color-paper: var(--color-sky);
-  --color-paper-2: #e6f2f2;
-  --color-paper-3: #c5dfe2;
-  --color-deep: #0f6374;
-  --color-bed: #0b3f4b;
-  --color-ink: #0b2b36;
-  --color-ink-2: #2f4f59;
-  --color-muted: #41606a;
-  --color-rule: #a9c9cd;
-  --color-brick: #b43610;
-  --color-brick-2: #962b0b;
-  --color-accent-ink: #f1f8f8;
-  --color-focus: #b43610;
-  --color-on-deep: #d7eaea;
-  --color-on-clay: #1d2529;
-  --color-rule-deep: #3a7f8d;
-  --color-sheet: #fdfefe;
-  --color-code-key: #f0a58c; --color-code-str: #d9d3a6; --color-code-com: #b9a5a2;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #dce6f2;
+  --color-deep: #16335f;
+  --color-bed: #0d1930;
+  --color-ink: #0d1930;
+  --color-ink-2: #33415c;
+  --color-muted: #536079;
+  --color-rule: #c6d2e2;
+  --color-accent-ink: #ffffff;
+  --color-focus: #1b57b5;
+  --color-on-deep: #f5f8fc;
+  --color-line-light: rgb(255 255 255 / 0.28); --color-line-dark: rgb(13 25 48 / 0.28);   /* rules on a coloured ground */
+  --color-rule-deep: #42608f;
+  --color-sheet: #ffffff;
+  --color-panel: #0c0b09;     /* the frame in the MoveGrade screenshot */
+  --color-code-key: #f6a78f; --color-code-str: #f3cf8b; --color-code-com: #a3b2cd;
 
   --font-display: "Bespoke Slab", Rockwell, Georgia, serif;
   --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
@@ -44,12 +46,12 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 1360px; --gutter: 56px; --gap-columns: 40px;
-  --head-h: 64px; --strip-h: 54px;
+  --head-h: 64px;
   --radius: 3px; --radius-card: 3px;
-  --z-raised: 10; --z-nav: 300; --z-panel: 400; --z-dust: 500; --z-skip: 600;
+  --z-raised: 10; --z-nav: 300; --z-panel: 400; --z-skip: 600;
 
   /* names the older scripts' styles read */
-  --night: var(--color-ink); --dusk: var(--color-deep); --heather: var(--color-clay); --rose: var(--color-ice); --linen: var(--color-sky);
+  --night: var(--color-ink); --dusk: var(--color-deep); --heather: var(--color-muted); --rose: var(--color-ice); --linen: var(--color-sky);
   --f-serif: var(--font-display); --f-sans: var(--font-body); --f-mono: var(--font-body);
   color-scheme: light;
 }
@@ -58,7 +60,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--head-h); scrollbar-color: var(--color-lake) var(--color-sky); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--head-h); scrollbar-color: var(--color-cobalt) var(--color-sky); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; caret-color: var(--color-accent); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
@@ -78,21 +80,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-skip); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-on-deep); }
 .skip:focus-visible { top: var(--space-sm); }
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-.dust-over { position: fixed; inset: 0; z-index: var(--z-dust); width: 100%; height: 100%; pointer-events: none; }
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-/* anything on the water */
-.shore-lake, .deep, .site-foot, .item-lake { color: var(--color-on-deep); --color-focus: var(--color-sky); }
+/* anything on a dark ground */
+.deep, .site-foot { color: var(--color-on-deep); --color-focus: var(--color-gold); }
 
 /* ---------- controls ---------- */
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 2px solid currentColor; border-radius: var(--radius); background: transparent; color: inherit; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .btn:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-deep); }
 .btn:active { transform: translateY(1px); }
-.btn.primary { background: var(--color-brick); border-color: var(--color-brick); color: var(--color-accent-ink); }
-.btn.primary:hover { background: var(--color-brick-2); border-color: var(--color-brick-2); }
+.btn.primary { background: var(--color-cobalt); border-color: var(--color-cobalt); color: var(--color-accent-ink); }
+.btn.primary:hover { background: var(--color-cobalt-2); border-color: var(--color-cobalt-2); }
 .btn.small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
-.shore-lake .btn:not(.primary):hover, .deep .btn:not(.primary):hover, .item-lake .btn:not(.primary):hover { background: var(--color-sky); border-color: var(--color-sky); color: var(--color-ink); }
+.deep .btn:not(.primary):hover { background: var(--color-sky); border-color: var(--color-sky); color: var(--color-ink); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
 /* ---------- header ---------- */
@@ -107,29 +109,26 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-toggle { display: none; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 2px solid currentColor; border-radius: var(--radius); background: none; font-weight: 600; cursor: pointer; }
 .nav-toggle:hover { background: var(--color-ink); color: var(--color-on-deep); }
 
-/* ---------- the shore: every page's opening ---------- */
+/* ---------- a photograph with a plate cut into it ----------
+   The plate is the colour of the page, so it reads as the page reaching up
+   into the picture. Words never sit on the photograph itself. */
 
-.shore { position: relative; }
-.shore-sky { background: var(--color-sky); }
-.shore-lake { position: relative; background: linear-gradient(var(--color-lake), var(--color-deep) 190px); }
-.shore h1 { color: var(--color-accent); font-size: var(--text-page); line-height: 1; letter-spacing: -0.02em; }
-.shore.is-dust h1 { color: transparent; }
-.shore-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.shore .wrap { position: relative; z-index: var(--z-raised); }
-.freeze { position: absolute; right: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)); bottom: var(--space-md); z-index: var(--z-raised); min-height: 44px; padding: 0 var(--space-2xs); border: 0; background: none; font-size: var(--text-sm); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; cursor: pointer; }
-.freeze:hover { text-decoration-thickness: 2px; }
-
-/* inner pages. The heading's last baseline sits on the line: 0.148em is what
-   Bespoke Slab leaves under it at a line-height of 1. */
-.page-hero .shore-sky { padding-top: clamp(var(--space-lg), 5vw, var(--space-2xl)); }
-.page-hero h1 { max-width: 16ch; margin-bottom: -0.148em; }
-.page-hero.long h1 { max-width: 24ch; font-size: clamp(2rem, 3.6vw + 0.5rem, 4rem); }
-.page-hero .shore-lake { padding: clamp(var(--space-3xl), 9vw, 132px) 0 clamp(var(--space-2xl), 5vw, 72px); }
-.page-hero .lede { max-width: 58ch; font-size: var(--text-lead); line-height: 1.45; }
-.page-hero .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-md); font-size: var(--text-sm); }
-.page-hero .doc-actions, .page-hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.page-hero .lede + .actions, .page-hero .score-parts + .doc-actions { margin-top: var(--space-lg); }
+.photo { position: relative; display: grid; align-items: end; justify-items: start; min-height: clamp(400px, 60svh, 640px); background: var(--color-deep); }
+.photo > picture, .photo > picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo > picture img { object-fit: cover; }
+.plate { --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); position: relative; max-width: min(100%, calc(var(--edge) + 760px)); padding: clamp(var(--space-lg), 2.6vw, var(--space-xl)) clamp(var(--space-lg), 3.4vw, 56px) 0 var(--edge); background: var(--color-paper); }
+.page-hero { margin-bottom: 0; }
+.page-hero .plate { margin-top: clamp(160px, 26svh, 260px); }
+.page-hero h1 { max-width: 16ch; font-size: clamp(2.25rem, 4.4vw + 0.75rem, 4.75rem); line-height: 1; letter-spacing: -0.02em; }
+.page-hero.long h1 { max-width: 24ch; font-size: clamp(1.75rem, 2.4vw + 0.75rem, 3rem); }
+.page-hero .lede { max-width: 54ch; margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.45; }
+.page-hero .back { display: inline-flex; align-items: center; min-height: 44px; margin: calc(-1 * var(--space-sm)) 0 var(--space-2xs); font-size: var(--text-sm); }
+.page-hero .doc-actions, .page-hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.page-hero h1 + .score-parts { margin-top: var(--space-lg); }
 .page-body { padding: clamp(var(--space-2xl), 7vw, var(--space-3xl)) 0 clamp(var(--space-3xl), 10vw, var(--space-4xl)); }
+
+.credit-list { margin-top: var(--space-lg); }
+.credit-list li { padding: var(--space-xs) 0; }
 
 /* ---------- footer ---------- */
 
@@ -226,7 +225,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .live-still { display: block; position: relative; color: var(--color-accent-ink); text-decoration: none; }
 .live-still img { width: 100%; }
 .live-still span { position: absolute; right: var(--space-md); bottom: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius); background: var(--color-brick); font-weight: 600; }
-.live-still:hover span { background: var(--color-brick-2); }
+.live-still:hover span { background: var(--color-cobalt-2); }
 .commit-graph { min-height: 150px; }
 .commit-graph:empty { min-height: 0; }
 .gh-scroll { padding: var(--space-md) 0 var(--space-2xs); overflow-x: auto; }
@@ -234,7 +233,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gh-axis { font-size: 8px; fill: var(--color-muted); }
 .gh-cell { fill: var(--color-paper-3); }
 .gh-cell.l1 { fill: var(--color-ice); }
-.gh-cell.l2 { fill: var(--color-lake); }
+.gh-cell.l2 { fill: var(--color-cobalt); }
 .gh-cell.l3 { fill: var(--color-deep); }
 .gh-cell.l4 { fill: var(--color-accent); }
 .gh-grid .gh-cell:hover { stroke: var(--color-ink); stroke-width: 1; }
@@ -393,7 +392,7 @@ pre.code.out { max-height: 40vh; min-height: 3em; margin-top: var(--space-sm); p
 }
 
 @media (max-width: 760px) {
-  :root { --gutter: 16px; --head-h: 56px; --strip-h: 48px; }
+  :root { --gutter: 16px; --head-h: 56px; }
   .nav-toggle { display: inline-flex; }
   .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--color-sky); border-bottom: 2px solid var(--color-ink); }
   .site-nav.open { display: block; }
@@ -406,7 +405,10 @@ pre.code.out { max-height: 40vh; min-height: 3em; margin-top: var(--space-sm); p
   .commit-message { grid-column: 1 / -1; grid-row: 2; }
   .foot-links a { min-height: 44px; }
   .pieces li { padding-inline: var(--space-md); }
-  .page-hero .shore-lake { padding-bottom: var(--space-3xl); }
+  .photo { display: block; min-height: 0; background: none; }
+  .photo > picture, .photo > picture img { position: static; }
+  .photo > picture img { height: clamp(190px, 32svh, 300px); }
+  .plate, .page-hero .plate { max-width: none; margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -424,11 +426,9 @@ pre.code.out { max-height: 40vh; min-height: 3em; margin-top: var(--space-sm); p
   #score .at-surface > div { break-inside: avoid; }
 }
 
-/* a page that is only its heading (the 404): the lake runs to the foot */
-body:has(main > .shore:only-child) { display: flex; flex-direction: column; min-height: 100svh; }
-body:has(main > .shore:only-child) main { flex: 1; display: flex; }
-main > .shore:only-child { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-main > .shore:only-child .shore-lake { flex: 1; }
+/* a page that is only its heading (the 404): the picture fills the window */
+main > .photo:only-child { min-height: calc(100svh - var(--head-h) - 80px); }
+main > .photo:only-child .plate { padding-bottom: var(--space-xl); }
 
 /* without scripting the Menu button has nothing to press */
 @media (scripting: none) {
