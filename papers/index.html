@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Papers · Leonid Elkin</title>
     <meta name="description" content="Leonid Elkin's research papers: neural scaling laws in a multilayer perceptron, and primordial binaries in open star clusters." />
-    <meta name="theme-color" content="#22223b" />
+    <meta name="theme-color" content="#d7eaea" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Papers · Leonid Elkin" />
     <meta property="og:description" content="Leonid Elkin's research papers: neural scaling laws in a multilayer perceptron, and primordial binaries in open star clusters." />
@@ -19,39 +19,41 @@
     <link rel="icon" type="image/png" href="/previews/favicon.png?v=5" />
     <link rel="apple-touch-icon" href="/previews/apple-touch-icon.png?v=4" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="/shared/style.css?v=46" />
-    <link rel="stylesheet" href="/shared/durak.css?v=43" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
+    <link rel="stylesheet" href="/shared/style.css?v=60" />
 </head>
 
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
         <div class="wrap">
-            <a class="brand" href="/"><img src="/previews/leonid.jpg" alt="" width="34" height="34" /><span>Leonid Elkin</span></a>
+            <a class="brand" href="/"><img src="/previews/leonid.jpg" alt="" width="36" height="36" /><span>Leonid Elkin</span></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
                     <li><a href="/#work">Work</a></li>
-                    <li><a href="/#live">Live</a></li>
                     <li><a href="/#research">Research</a></li>
                     <li><a href="/#about">About</a></li>
-                    <li class="nav-resume"><a href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Resume</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li><a href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Résumé</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="main">
-        <section class="photo page-hero">
-            <picture><source media="(max-width: 900px)" srcset="/previews/panoramas/msu-1200.jpg" /><img src="/previews/panoramas/msu.jpg" alt="" decoding="async" /></picture>
-            <div class="wrap">
-                
-                <p class="eyebrow">Research</p>
-                <h1>Papers</h1>
-                <p class="lede">Independent research written during my A Levels. Both papers can be read in full here, and the code for each is public.</p>
+        <section class="shore page-hero">
+            <div class="shore-sky">
+                <div class="wrap">
+                    <h1>Papers</h1>
+                </div>
+            </div>
+            <div class="shore-lake">
+                <div class="wrap">
+                    <p class="lede">Independent research written during my A Levels. Both papers can be read in full here, and the code for each is public.</p>
+                </div>
             </div>
         </section>
 
@@ -59,9 +61,8 @@
             <div class="wrap">
                 <article class="paper" id="neural-scaling-laws">
                     <div class="paper-body">
-                        <p class="eyebrow">Extended Project Qualification</p>
                         <h2>Investigating Neural Scaling Laws in a Multilayer Perceptron</h2>
-                        <p class="paper-meta">April 2025 &middot; 57 pages</p>
+                        <p class="paper-meta">Extended Project Qualification, April 2025, 57 pages</p>
                         <p>How do model size, learning rate and training epochs change what a multilayer perceptron can do?
                             I built one from scratch in NumPy and measured each configuration on MNIST.</p>
                         <p>Bigger models scored better, with diminishing returns. More epochs made large models overfit.
@@ -69,7 +70,7 @@
                         <p>A model built from these findings reached 98.51% accuracy on MNIST, 9.4% fewer errors than the
                             best comparable result I found. The library is published on PyPI as elkwork.</p>
                         <div class="paper-links">
-                            <a class="btn primary" href="/doc/?f=Documentation%2FInvestigating_neural_scaling_laws.pdf&amp;t=Investigating%20Neural%20Scaling%20Laws%20in%20a%20Multilayer%20Perceptron">Read the paper</a>
+                            <a class="btn" href="/doc/?f=Documentation%2FInvestigating_neural_scaling_laws.pdf&amp;t=Investigating%20Neural%20Scaling%20Laws%20in%20a%20Multilayer%20Perceptron">Read the paper</a>
                             <a class="btn" href="https://github.com/Lelkyy/Scratch-MLP-implementation" target="_blank" rel="noopener">Code</a>
                             <a class="btn" href="https://pypi.org/project/elkwork/" target="_blank" rel="noopener">PyPI</a>
                         </div>
@@ -82,9 +83,8 @@
 
                 <article class="paper" id="open-clusters">
                     <div class="paper-body">
-                        <p class="eyebrow">Physics investigation</p>
                         <h2>How Does the Primordial Binary Fraction Affect the Survival Time of an Open Cluster in the Galactic Disk?</h2>
-                        <p class="paper-meta">June 2025 &middot; 5 pages and a poster</p>
+                        <p class="paper-meta">Physics investigation, June 2025, 5 pages and a poster</p>
                         <p>A 2D N-body simulation ran clusters from identical starts with 0%, 8%, 16% and 24% of stars in
                             primordial binaries, ten seeds each.</p>
                         <p>More binaries meant more mass kept and slower core collapse. The effect grew steadily with the
@@ -93,7 +93,7 @@
                             without binaries. The simulation used no gravitational softening, so close encounters were
                             resolved directly.</p>
                         <div class="paper-links">
-                            <a class="btn primary" href="/doc/?f=Documentation%2FPhysics_investigation%20%282%29.pdf&amp;t=How%20Does%20the%20Primordial%20Binary%20Fraction%20Affect%20the%20Survival%20Time%20of%20an%20Open%20Cluster%20in%20the%20Galactic%20Disk%3F">Read the paper</a>
+                            <a class="btn" href="/doc/?f=Documentation%2FPhysics_investigation%20%282%29.pdf&amp;t=How%20Does%20the%20Primordial%20Binary%20Fraction%20Affect%20the%20Survival%20Time%20of%20an%20Open%20Cluster%20in%20the%20Galactic%20Disk%3F">Read the paper</a>
                             <a class="btn" href="/doc/?f=Documentation%2FPhysics_investigation_poster.pdf&amp;t=Primordial%20binaries%20and%20open%20cluster%20survival%2C%20poster">Poster</a>
                             <a class="btn" href="https://github.com/Lelkyy/N-body-simulation" target="_blank" rel="noopener">Code</a>
                         </div>
@@ -107,11 +107,10 @@
 
                 <div class="report">
                     <div>
-                        <p class="eyebrow" style="color: var(--on-dark-2);">Report &middot; January 2025</p>
-                        <h3>CanSat Critical Design Review</h3>
-                        <p>Team Re-LAACS, UK CanSat competition. 36 pages by seven of us.</p>
+                        <h2>CanSat design review</h2>
+                        <p>Team Re-LAACS, UK CanSat competition, January 2025. 36 pages by seven of us.</p>
                     </div>
-                    <a class="btn primary" href="/doc/?f=Documentation%2FTonbridge%20CanSat_ReLAACS_%202024-25%20CDR%20.pdf&amp;t=Team%20Re-LAACS%20Critical%20Design%20Review" style="background: var(--rose); border-color: var(--rose); color: var(--night);">Read it</a>
+                    <a class="btn" href="/doc/?f=Documentation%2FTonbridge%20CanSat_ReLAACS_%202024-25%20CDR%20.pdf&amp;t=Team%20Re-LAACS%20Critical%20Design%20Review">Read the review</a>
                 </div>
             </div>
         </section>
@@ -123,7 +122,7 @@
             <ul class="foot-links">
                 <li><a href="/projects/">Projects</a></li>
                 <li><a href="/papers/">Papers</a></li>
-                <li><a href="/live/">Live</a></li>
+                <li><a href="/live/">Live demos</a></li>
                 <li><a href="/fuguesplit/">Bach arranger</a></li>
                 <li><a href="/practice/euler/">Project Euler</a></li>
                 <li><a href="https://www.linkedin.com/in/leonid-elkin-b0b58843b/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -132,26 +131,10 @@
         </div>
     </footer>
 
-    <button class="egg" id="egg" type="button" aria-label="A stack of cards. Deal them.">
-        <span class="egg-hint" aria-hidden="true">deal?</span>
-        <span class="egg-stack" aria-hidden="true"></span>
-    </button>
-    <div class="durak-panel" id="durak-panel" role="dialog" aria-modal="true" aria-label="Durak" hidden>
-        <div class="panel-inner">
-            <div class="panel-head">
-                <h2>Durak</h2>
-                <a class="panel-link" href="/durak-online/">Play a friend online &rarr;</a>
-                <button class="panel-close" type="button">Close</button>
-            </div>
-            <div class="durak" id="durak" data-deferred></div>
-        </div>
-    </div>
-
-    <script src="/papers/cluster.js"></script>
-    <script src="/shared/durak-sfx.js"></script>
-    <script src="/shared/durak.js?v=43"></script>
-    <script src="/shared/egg.js?v=43"></script>
-    <script src="/shared/nav.js?v=43"></script>
+    <script src="/papers/cluster.js?v=60"></script>
+    <script src="/shared/dust.js?v=60"></script>
+    <script src="/shared/waterline.js?v=60"></script>
+    <script src="/shared/nav.js?v=60"></script>
 </body>
 
 </html>

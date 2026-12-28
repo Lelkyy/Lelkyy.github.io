@@ -1,20 +1,17 @@
-/* Content and rendering for the home page (skills, research) and the projects
- * page (index + category filter).
+/* The projects, and the page that lists them.
  *
  * Every project carries a category (software | hardware | research), a caption
- * written for a reader rather than a search engine, tech tags, links, and a
- * status. A link with `pending: true` renders greyed with a "soon" tag instead
- * of 404ing.
+ * written for a reader rather than a search engine, tech tags, links and a
+ * status. `archived: true` keeps a project's page but takes it out of the
+ * main list: it is named in one line at the foot of the projects page.
  *
- * Anything still wrapped in [ square brackets ] is a slot nobody has filled -
- * it renders in the loud placeholder treatment at the foot of style.css so it
- * cannot be mistaken for finished copy.
+ * The home page is plain HTML and does not read this file.
  */
 
 /* ---------- projects ---------- */
 
 const projects = [
-  /* strongest first; the index and the case pages number them in this order */
+  /* strongest first; the list and the previous/next links follow this order */
   {
     title: "Drone Strike Map",
     cat: "software",
@@ -45,6 +42,18 @@ const projects = [
     ],
   },
   {
+    title: "Penumbra",
+    cat: "software",
+    status: "live",
+    caption:
+      "Hold a coastal fortress against a campaign of named capital ships. You lay the guns yourself and mark what to hit while the enemy keeps sailing. Released on itch.io.",
+    tags: ["Python", "PyQt6", "OpenGL"],
+    links: [
+      { name: "play on itch.io", url: "https://elkyy.itch.io/penumbra" },
+      { name: "source", url: "https://github.com/Lelkyy/Penumbra" },
+    ],
+  },
+  {
     title: "Triton Trails",
     cat: "software",
     status: "wip",
@@ -53,8 +62,21 @@ const projects = [
     summary:
       "Google Maps doesn't know UCSD's footpaths or bike paths. Triton Trails builds its own map of them and routes walks, bike rides, scooter trips and transit across it. Add your classes and it tells you when to leave, which door to use and which floor the room is on.",
     tags: ["TypeScript", "React", "MapLibre", "GTFS"],
+    /* no source link: the repository is private */
+    links: [],
+  },
+  {
+    title: "CanSat 2025",
+    cat: "hardware",
+    caption:
+      "A can-sized satellite for the UK CanSat competition, built by Team Re-LAACS, seven of us at Tonbridge School. I led the team, and my part was the payload and the radio.",
+    tags: ["RF", "telemetry", "payload"],
     links: [
-      { name: "source", url: "https://github.com/Lelkyy/ucsd-campus-nav" },
+      {
+        name: "critical design review",
+        url: "/Documentation/Tonbridge CanSat_ReLAACS_ 2024-25 CDR .pdf",
+        title: "Team Re-LAACS Critical Design Review",
+      },
     ],
   },
   {
@@ -82,18 +104,7 @@ const projects = [
       { name: "elkwork on PyPI", url: "https://pypi.org/project/elkwork/" },
       { name: "source", url: "https://github.com/Lelkyy/Scratch-MLP-implementation" },
       { name: "code and models", url: "/MLP all documents (2).zip" },
-    ],
-  },
-  {
-    title: "Penumbra",
-    cat: "software",
-    status: "live",
-    caption:
-      "Hold a coastal fortress against a campaign of named capital ships. You lay the guns yourself and mark what to hit while the enemy keeps sailing. Released on itch.io.",
-    tags: ["Python", "pygame"],
-    links: [
-      { name: "play on itch.io", url: "https://elkyy.itch.io/penumbra" },
-      { name: "source", url: "https://github.com/Lelkyy/Penumbra" },
+      { name: "digit reader", url: "/case/?p=drawer" },
     ],
   },
   {
@@ -109,20 +120,6 @@ const projects = [
     ],
   },
   {
-    title: "CanSat 2025",
-    cat: "hardware",
-    caption:
-      "A can-sized satellite for the UK CanSat competition, built by Team Re-LAACS, seven of us at Tonbridge School. My part was the payload and the radio.",
-    tags: ["RF", "telemetry", "payload"],
-    links: [
-      {
-        name: "critical design review",
-        url: "/Documentation/Tonbridge CanSat_ReLAACS_ 2024-25 CDR .pdf",
-        title: "Team Re-LAACS Critical Design Review",
-      },
-    ],
-  },
-  {
     title: "Yagi-Uda radar",
     cat: "hardware",
     status: "wip",
@@ -132,6 +129,29 @@ const projects = [
     links: [{ name: "source", url: "https://github.com/Lelkyy/Yagi-rifle-code" }],
   },
   {
+    title: "Sheet2Tab",
+    cat: "software",
+    status: "wip",
+    caption:
+      "Give it a PDF of a score and it hands back classical-guitar tablature under the notation, with an editor for the bars it misreads. Also transcribes from a recording or a video of a page.",
+    tags: ["Python", "PyMuPDF", "MusicXML"],
+    links: [
+      { name: "example output", url: "/Documentation/sheet2tab_example.pdf", title: "Sheet2Tab example output" },
+      { name: "source", url: "https://github.com/Lelkyy/Sheet2Tab" },
+    ],
+  },
+  {
+    title: "Yavalath & Pentalath",
+    cat: "software",
+    caption:
+      "A-Level coursework: both hex board games in full, with sound and a computer opponent. Yavalath was itself designed by a program.",
+    tags: ["Python"],
+    links: [
+      { name: "source", url: "https://github.com/Lelkyy/Computer-science-NEA-Yavalath-" },
+      { name: "the rules", url: "https://boardgamegeek.com/boardgame/33767/yavalath" },
+    ],
+  },
+  {
     title: "Chess Vision Bot",
     cat: "software",
     status: "wip",
@@ -139,15 +159,6 @@ const projects = [
       "Watches a chessboard on your screen, rebuilds the position and says what to play. The engine is being ported to C++ for speed.",
     tags: ["Python", "PyQt5", "python-chess", "C++"],
     links: [],
-  },
-  {
-    title: "Sheet2Tab",
-    cat: "software",
-    status: "wip",
-    caption:
-      "Give it a PDF of a score and it hands back classical-guitar tablature under the notation, with an editor for the bars it misreads. Also transcribes from a recording or a video of a page.",
-    tags: ["Python", "PyMuPDF", "MusicXML"],
-    links: [{ name: "example output", url: "/Documentation/sheet2tab_example.pdf", title: "Sheet2Tab example output" }],
   },
   {
     title: "Durak",
@@ -163,18 +174,18 @@ const projects = [
     ],
   },
   {
-    title: "Yavalath & Pentalath",
+    title: "Project Euler",
     cat: "software",
-    caption:
-      "A-Level coursework: both hex board games in full, with sound and a computer opponent. Yavalath was itself designed by a program.",
-    tags: ["Python"],
+    caption: "Sixty-nine solved, each solution as it was written. The Python runs in your browser.",
+    tags: ["Python", "Pyodide"],
     links: [
-      { name: "source", url: "https://github.com/Lelkyy/Computer-science-NEA-Yavalath-" },
-      { name: "the rules", url: "https://boardgamegeek.com/boardgame/33767/yavalath" },
+      { name: "source", url: "https://github.com/Lelkyy/Project-Euler" },
+      { name: "the archive", url: "https://projecteuler.net/archives" },
     ],
   },
   {
     title: "YT Grab",
+    archived: true,
     cat: "software",
     status: "live",
     caption:
@@ -184,6 +195,7 @@ const projects = [
   },
   {
     title: "Drawer",
+    archived: true,
     cat: "research",
     caption:
       "A companion to the MLP work: draw a digit and watch the trained network read it back, one layer at a time.",
@@ -195,27 +207,8 @@ const projects = [
     ],
   },
   {
-    title: "Project Euler",
-    cat: "software",
-    caption: "Sixty-nine solved, each solution as it was written. The Python runs in your browser.",
-    tags: ["Python", "Pyodide"],
-    links: [
-      { name: "source", url: "https://github.com/Lelkyy/Project-Euler" },
-      { name: "the archive", url: "https://projecteuler.net/archives" },
-    ],
-  },
-  {
-    title: "Advent of Code 2025",
-    cat: "software",
-    caption: "The December puzzles, one file a day.",
-    tags: ["Python"],
-    links: [
-      { name: "source", url: "https://github.com/Lelkyy/Advent-of-Code-2025" },
-      { name: "the puzzles", url: "https://adventofcode.com/2025" },
-    ],
-  },
-  {
     title: "Shooting scores",
+    archived: true,
     cat: "software",
     caption: "Plots a season of club scores so you can see whether practice is working.",
     tags: ["Python"],
@@ -225,7 +218,19 @@ const projects = [
     ],
   },
   {
+    title: "Advent of Code 2025",
+    archived: true,
+    cat: "software",
+    caption: "The December puzzles, one file a day.",
+    tags: ["Python"],
+    links: [
+      { name: "source", url: "https://github.com/Lelkyy/Advent-of-Code-2025" },
+      { name: "the puzzles", url: "https://adventofcode.com/2025" },
+    ],
+  },
+  {
     title: "Aimtrainer",
+    archived: true,
     cat: "software",
     status: "old",
     caption: "The first thing made in PyGame. Click the circles before they go.",
@@ -233,54 +238,6 @@ const projects = [
     links: [
       { name: "source", url: "https://github.com/Lelkyy/AimTrainer" },
       { name: "zip", url: "/Aimtrainer_source/Aimtrainer.zip" },
-    ],
-  },
-];
-
-/* ---------- skills ---------- */
-
-/* Every line names the work that evidences it - no invented levels or
-   percentages. */
-const skills = [
-  {
-    head: "Languages",
-    items: [
-      { name: "Python", via: "most of the above" },
-      { name: "C++", via: "chess engine port" },
-      { name: "C", via: "a CMake game engine" },
-      { name: "C#", via: "Unity" },
-      { name: "JavaScript", via: "this site" },
-      { name: "PowerShell", via: "YT Grab" },
-    ],
-  },
-  {
-    head: "Frameworks & tools",
-    items: [
-      { name: "pygame", via: "Penumbra, Aimtrainer" },
-      { name: "PyQt5", via: "Chess Vision Bot" },
-      { name: "WPF, NAudio", via: "YT Grab" },
-      { name: "Chrome extensions (MV3), WebAssembly", via: "MoveGrade" },
-      { name: "SQLite + systemd", via: "Drone Strike Map" },
-      { name: "PyMuPDF, MusicXML", via: "Sheet2Tab" },
-      { name: "LaTeX", via: "the scaling-laws paper" },
-    ],
-  },
-  {
-    head: "Hardware & radio",
-    items: [
-      { name: "Raspberry Pi", via: "Yagi-Uda radar" },
-      { name: "RF transceivers", via: "Yagi-Uda radar" },
-      { name: "Antenna construction", via: "14.5 dBi Yagi-Uda" },
-      { name: "Payload design", via: "CanSat 2025" },
-    ],
-  },
-  {
-    head: "Machine learning",
-    items: [
-      { name: "MLPs from scratch", via: "elkwork, on PyPI" },
-      { name: "Training and evaluation", via: "98.51% on MNIST" },
-      { name: "Computer vision", via: "Chess Vision Bot" },
-      { name: "Optical music recognition", via: "Sheet2Tab" },
     ],
   },
 ];
@@ -339,19 +296,7 @@ function linkEl(link) {
 
 const STATUS_LABEL = { live: "live", wip: "in progress", old: "early", placeholder: "placeholder" };
 
-/* The running number in the left column - what stands where a thumbnail would
-   on a site that used images. This one does not. The category sits under the
-   number on the index, where it is doing filing work; the home page drops it,
-   because a hand-picked shortlist is not a filing system. */
-function plate(n, p, showCat = true) {
-  const box = el("div", "plate" + (p.placeholder ? " is-placeholder" : ""));
-  box.setAttribute("aria-hidden", "true");
-  box.append(String(n).padStart(2, "0"));
-  if (showCat) box.append(el("span", "plate-cat", p.cat || ""));
-  return box;
-}
-
-/* the drawn vignette, or the honest hatched slot when there is none */
+/* the project's one real picture */
 function previewEl(p) {
   const box = el("div", "pv");
   const svg = window.projectPreview && window.projectPreview(p.title);
@@ -387,55 +332,37 @@ function primaryLink(p) {
   return allLinks(p).find((l) => l.url && !l.pending) || null;
 }
 
-function projectCard(p, i, opts = {}) {
+const listed = projects.filter((p) => !p.archived);
+
+/* One row: picture, words, links. The picture and the title both go to the
+   project's page; the links column holds only what the page itself does not. */
+function projectCard(p) {
   const card = el("article", "project-card");
   card.dataset.cat = p.cat;
-  if (p.featured) card.classList.add("featured");
 
-  card.appendChild(plate(i + 1, p, !opts.plainPlate));
-  card.appendChild(previewEl(p));
+  const door = el("a");
+  door.href = pageFor(p);
+  door.tabIndex = -1;
+  door.setAttribute("aria-hidden", "true");
+  door.appendChild(previewEl(p));
+  card.appendChild(door);
 
   const body = el("div", "project-body");
   const top = el("div", "top");
-  top.appendChild(el("h3", null, p.title));
-  const st = p.placeholder ? "placeholder" : p.status;
-  if (st) top.appendChild(el("span", "status " + st, STATUS_LABEL[st]));
+  const h = el("h2");
+  const a = el("a", null, p.title);
+  a.href = pageFor(p);
+  h.appendChild(a);
+  top.appendChild(h);
+  if (p.status === "wip") top.appendChild(el("span", "status", STATUS_LABEL.wip));
   body.appendChild(top);
-
-  body.appendChild(
-    el("p", "caption" + (isSlot(p.caption) ? " placeholder" : ""), p.caption)
-  );
-
-  if (p.tags && p.tags.length) {
-    const ul = el("ul", "tags");
-    p.tags.forEach((t) => ul.appendChild(el("li", null, t)));
-    body.appendChild(ul);
-  }
-
+  body.appendChild(el("p", "caption", p.caption));
+  body.appendChild(el("p", "made", p.tags.join(", ")));
   card.appendChild(body);
 
-  /* Links are a sibling of the body, not a child: the entry is a grid
-     (number | preview | text | links) and the links column is flush right. */
   const links = el("div", "links");
-  allLinks(p).forEach((l) => links.appendChild(linkEl(l)));
+  (p.links || []).slice(0, 4).forEach((l) => links.appendChild(linkEl(l)));
   card.appendChild(links);
-
-  /* The whole entry is the door, not just the small link: a cover anchor
-     stretches over the card, pointing where the first real link points.
-     The individual links sit above it and still work on their own. */
-  const first = primaryLink(p);
-  if (first) {
-    const cover = el("a", "card-cover");
-    cover.href = first.url;
-    if (isExternal(first.url)) {
-      cover.target = "_blank";
-      cover.rel = "noopener";
-    }
-    cover.setAttribute("aria-label", p.title + ", " + first.name);
-    card.appendChild(cover);
-    card.classList.add("has-cover");
-  }
-
   return card;
 }
 
@@ -445,156 +372,42 @@ function initProjects() {
   const grid = document.getElementById("project-grid");
   if (!grid) return;
 
-  const frag = document.createDocumentFragment();
-  projects.forEach((p, i) => frag.appendChild(projectCard(p, i)));
-  grid.appendChild(frag);
-
+  listed.forEach((p) => grid.appendChild(projectCard(p)));
   const cards = Array.from(grid.children);
   const buttons = Array.from(document.querySelectorAll(".filter"));
-  const countEl = document.getElementById("project-count");
 
   const counts = { all: cards.length };
   cards.forEach((c) => (counts[c.dataset.cat] = (counts[c.dataset.cat] || 0) + 1));
-  buttons.forEach((b) => {
-    const c = b.querySelector(".count");
-    if (c) c.textContent = counts[b.dataset.filter] || 0;
-  });
+  buttons.forEach((b) => (b.querySelector(".count").textContent = counts[b.dataset.filter] || 0));
 
-  function apply(filter, { push = true } = {}) {
-    if (!buttons.some((b) => b.dataset.filter === filter)) filter = "all";
-    let shown = 0;
-    cards.forEach((c) => {
-      const on = filter === "all" || c.dataset.cat === filter;
-      c.hidden = !on;
-      if (on) shown++;
+  const small = document.getElementById("project-smaller");
+  const old = projects.filter((p) => p.archived);
+  if (small && old.length) {
+    small.append("Older and smaller: ");
+    old.forEach((p, i) => {
+      if (i) small.append(i === old.length - 1 ? " and " : ", ");
+      const a = el("a", null, p.title);
+      a.href = pageFor(p);
+      small.append(a);
     });
-    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === filter ? "true" : "false"));
-    if (countEl) countEl.textContent = shown === 1 ? "1 project" : shown + " projects";
-    if (push && grid.dataset.hash !== "off") history.replaceState(null, "", filter === "all" ? location.pathname : "#" + filter);
+    small.append(".");
+  }
+
+  /* rows that are filtered out blow away; the rest close up underneath */
+  function apply(filter, first) {
+    if (!buttons.some((b) => b.dataset.filter === filter)) filter = "all";
+    const leaving = cards.filter((c) => !c.hidden && filter !== "all" && c.dataset.cat !== filter);
+    if (!first && window.Dust) leaving.forEach((c, i) => Dust.crumble(c, { ms: 1000, delay: Math.min(i, 6) * 40, cell: 4 }));
+    cards.forEach((c) => (c.hidden = !(filter === "all" || c.dataset.cat === filter)));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+    if (!first) history.replaceState(null, "", filter === "all" ? location.pathname : "#" + filter);
   }
 
   buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
-  apply(grid.dataset.hash === "off" ? "all" : (location.hash || "").replace("#", ""), { push: false });
+  apply((location.hash || "").replace("#", ""), true);
 }
 
-/* ---------- home: selected work ----------
-   The home page carries five entries, not the index. These five because each
-   one answers a different question: is it real (live and public), was it
-   written up (a paper), does anyone use it (installed), does the physics hold
-   (an N-body simulation), and does it ship at scale. Everything else is one click away on the projects index. Titles, so
-   the picks track the entries above rather than their positions.
-
-   They are numbered from one in the order listed here: a shortlist counts
-   itself, rather than quoting its members' places in the full index. */
-
-const HOME_PICKS = [
-  "MoveGrade",
-  "Triton Trails",
-  "Penumbra",
-  "CanSat 2025",
-];
-
-/* The home page shows its picks as rows of picture and text, alternating
-   sides, rather than the index's numbered list. */
-function featureRow(p) {
-  const row = el("article", "feature");
-  const shot = el("a", "feature-shot");
-  shot.href = pageFor(p);
-  shot.setAttribute("aria-hidden", "true");
-  shot.tabIndex = -1;
-  const src = window.projectPreviewSrc && window.projectPreviewSrc(p.title);
-  if (src) {
-    const img = el("img");
-    img.src = src;
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    shot.appendChild(img);
-  }
-  row.appendChild(shot);
-
-  const text = el("div", "feature-text");
-  const eyebrow = el("p", "eyebrow");
-  eyebrow.textContent = (p.cat || "") + (p.status === "live" ? " \u00b7 live" : p.status === "wip" ? " \u00b7 in progress" : "");
-  text.appendChild(eyebrow);
-  const h = el("h3");
-  const a = el("a", null, p.title);
-  a.href = pageFor(p);
-  h.appendChild(a);
-  text.appendChild(h);
-  text.appendChild(el("p", "feature-caption", p.caption));
-  if (p.tags && p.tags.length) {
-    const ul = el("ul", "tags");
-    p.tags.forEach((t) => ul.appendChild(el("li", null, t)));
-    text.appendChild(ul);
-  }
-  const links = el("p", "feature-links");
-  allLinks(p).filter((l) => l.url && l.url !== "#durak").slice(0, 3).forEach((l) => links.appendChild(linkEl(l)));
-  text.appendChild(links);
-  row.appendChild(text);
-  return row;
-}
-
-function initFeatured() {
-  const grid = document.getElementById("featured-grid");
-  if (!grid) return;
-  HOME_PICKS.forEach((title) => {
-    const p = projects.find((q) => q.title === title);
-    if (p) grid.appendChild(featureRow(p));
-  });
-}
-
-/* ---------- skills ---------- */
-
-/* One column, whatever the page wants in it - about.html asks for the whole
-   list, the home page asks for a shortlist. Both get the same markup, so the
-   two pages cannot drift apart in how a skill is drawn. */
-function skillColumn(head, items) {
-  const box = el("div", "skill-col");
-  box.appendChild(el("h3", null, head));
-  const ul = el("ul");
-  items.forEach((it) => {
-    const li = el("li");
-    li.appendChild(el("span", it.placeholder ? "placeholder" : null, it.name));
-    li.appendChild(el("span", "via" + (it.placeholder ? " placeholder" : ""), it.via));
-    ul.appendChild(li);
-  });
-  box.appendChild(ul);
-  return box;
-}
-
-function initSkills() {
-  const root = document.getElementById("skill-cols");
-  if (!root) return;
-  skills.forEach((col) => root.appendChild(skillColumn(col.head, col.items)));
-}
-
-/* Under the name on the home page: every skill, but only the names of them.
-   The evidence each one carries is the whole point of about.html's version
-   and the whole reason that one is long; here the job is to say the range in
-   a few lines and get out of the way. Same `skills` array either way, so the
-   two cannot list different things. */
-function initHeroSkills() {
-  const root = document.getElementById("hero-skills");
-  if (!root) return;
-  skills.forEach((col) => {
-    const row = el("div");
-    row.appendChild(el("dt", "k", col.head));
-    const dd = el("dd");
-    /* No placeholder treatment here: it is the `via` that is unfilled on such
-       an entry, and this list does not show the via. Flagging the name itself
-       would light up a skill that is not in doubt - about.html still marks
-       the missing evidence, which is where the evidence is claimed. */
-    col.items.forEach((it, i) => {
-      if (i) dd.append(" · ");
-      dd.append(it.name);
-    });
-    row.appendChild(dd);
-    root.appendChild(row);
-  });
-}
-
-/* ---------- home: the live map ---------- */
+/* ---------- the live map ---------- */
 
 /* The Drone Strike Map is framed here rather than photographed. Its own server
  * decides who is allowed to do that - the content policy it serves names this
@@ -626,42 +439,7 @@ function initLiveFrame() {
   box.classList.add("is-live");
 }
 
-/* ---------- counts quoted in the chrome ---------- */
-
-function initCounts() {
-  const n = projects.length;
-  document.querySelectorAll("[data-project-count]").forEach((node) => {
-    node.textContent =
-      node.dataset.projectCount === "pad" ? String(n).padStart(2, "0") : String(n);
-  });
-}
-
-/* ---------- today's date in the hero eyebrow ---------- */
-
-/* The eyebrow used to number the index. It reads as a dateline instead: the
-   day and month in red, the year after it, taken from the reader's clock so
-   the page is never stale. */
-function initToday() {
-  const now = new Date();
-  const day = now.getDate();
-  const month = now.toLocaleString("en-GB", { month: "long" });
-  const year = String(now.getFullYear());
-  const iso = now.getFullYear() + "-" +
-    String(now.getMonth() + 1).padStart(2, "0") + "-" +
-    String(day).padStart(2, "0");
-
-  document.querySelectorAll("[data-today]").forEach((node) => {
-    node.textContent = node.dataset.today === "y" ? year : day + " " + month;
-    if (node.tagName === "TIME") node.setAttribute("datetime", iso);
-  });
-}
-
 window.addEventListener("DOMContentLoaded", () => {
   initProjects();
-  initFeatured();
-  initHeroSkills();
-  initSkills();
   initLiveFrame();
-  initCounts();
-  initToday();
 });

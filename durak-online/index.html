@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Durak online · Leonid Elkin</title>
     <meta name="description" content="Play Durak with transfers against a friend, browser to browser. No server and no account." />
-    <meta name="theme-color" content="#22223b" />
+    <meta name="theme-color" content="#d7eaea" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Durak online · Leonid Elkin" />
     <meta property="og:description" content="Play Durak with transfers against a friend, browser to browser. No server and no account." />
@@ -19,39 +19,43 @@
     <link rel="icon" type="image/png" href="/previews/favicon.png?v=5" />
     <link rel="apple-touch-icon" href="/previews/apple-touch-icon.png?v=4" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="/shared/style.css?v=46" />
-    <link rel="stylesheet" href="/shared/durak.css?v=43" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
+    <link rel="stylesheet" href="/shared/style.css?v=60" />
+    <link rel="stylesheet" href="/shared/durak.css?v=60" />
 </head>
 
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
         <div class="wrap">
-            <a class="brand" href="/"><img src="/previews/leonid.jpg" alt="" width="34" height="34" /><span>Leonid Elkin</span></a>
+            <a class="brand" href="/"><img src="/previews/leonid.jpg" alt="" width="36" height="36" /><span>Leonid Elkin</span></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
                     <li><a href="/#work">Work</a></li>
-                    <li><a href="/#live">Live</a></li>
                     <li><a href="/#research">Research</a></li>
                     <li><a href="/#about">About</a></li>
-                    <li class="nav-resume"><a href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Resume</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li><a href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Résumé</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="main">
-        <section class="photo page-hero">
-            <picture><source media="(max-width: 900px)" srcset="/previews/panoramas/moscow-city-1200.jpg" /><img src="/previews/panoramas/moscow-city.jpg" alt="" decoding="async" /></picture>
-            <div class="wrap">
-                <a class="back" href="/">&larr; Home</a>
-                <p class="eyebrow">Durak</p>
-                <h1>Durak online</h1>
-                <p class="lede">36 cards, transfers on. One of you opens a table and shares the code. The game runs browser to browser.</p>
+        <section class="shore page-hero">
+            <div class="shore-sky">
+                <div class="wrap">
+                    <a class="back" href="/">Home</a>
+                    <h1>Durak online</h1>
+                </div>
+            </div>
+            <div class="shore-lake">
+                <div class="wrap">
+                    <p class="lede">36 cards, transfers on. One of you opens a table and shares the code. The game runs browser to browser.</p>
+                </div>
             </div>
         </section>
 
@@ -93,7 +97,7 @@
             <ul class="foot-links">
                 <li><a href="/projects/">Projects</a></li>
                 <li><a href="/papers/">Papers</a></li>
-                <li><a href="/live/">Live</a></li>
+                <li><a href="/live/">Live demos</a></li>
                 <li><a href="/fuguesplit/">Bach arranger</a></li>
                 <li><a href="/practice/euler/">Project Euler</a></li>
                 <li><a href="https://www.linkedin.com/in/leonid-elkin-b0b58843b/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -105,7 +109,9 @@
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script src="/shared/durak-sfx.js"></script>
     <script src="/durak-online/durak-online.js"></script>
-    <script src="/shared/nav.js?v=43"></script>
+    <script src="/shared/dust.js?v=60"></script>
+    <script src="/shared/waterline.js?v=60"></script>
+    <script src="/shared/nav.js?v=60"></script>
 </body>
 
 </html>

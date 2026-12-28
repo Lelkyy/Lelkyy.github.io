@@ -3,8 +3,8 @@
  * A little N-body star cluster, the subject of the physics paper, running
  * live in a canvas beside it. A toy: it softens gravity to stay smooth at 60
  * frames a second, where the paper's own code did not. Leapfrog integration,
- * every star in bone - the primordial binaries of the paper's question are
- * told apart by size alone, not colour.
+ * single stars in ice, the primordial binaries of the paper's question in the
+ * red of the page and a little larger.
  * Stars that reach escape distance are gone for good and the readout counts
  * them - the band is literally demonstrating the paper's result while you
  * read about it.
@@ -34,6 +34,10 @@
   const G = 14;         // tuned for pace, not units
   const ESCAPE = 1.5;   // multiples of the band's half-diagonal
 
+  const css = getComputedStyle(document.documentElement);
+  const STAR = css.getPropertyValue("--color-sky").trim();
+  const PAIR = css.getPropertyValue("--color-accent").trim();
+
   let stars = [];
   let escaped = 0;
   let W = 0, H = 0, dpr = 1;
@@ -54,7 +58,7 @@
     stars = [];
     escaped = 0;
     const cx = W / 2, cy = H / 2;
-    const R = Math.min(W, H) * 0.34;
+    const R = Math.min(W, H) * 0.5;
 
     for (let i = 0; i < N; i++) {
       /* denser toward the core, like the real thing */
@@ -128,8 +132,8 @@
     ctx.clearRect(0, 0, W, H);
     for (const s of stars) {
       if (s.gone) continue;
-      ctx.fillStyle = "rgba(242, 240, 236, 0.75)";
-      const r = s.red ? 1.8 : 1.2;
+      ctx.fillStyle = s.red ? PAIR : STAR;
+      const r = s.red ? 3 : 1.8;
       ctx.fillRect(s.x - r, s.y - r, r * 2, r * 2);
     }
     if (readout) {
@@ -151,7 +155,7 @@
   }
 
   function start() {
-    if (running || still) return;
+    if (running || still || (window.Lake && window.Lake.frozen)) return;
     running = true;
     last = performance.now();
     requestAnimationFrame(loop);
@@ -161,6 +165,10 @@
     running = false;
   }
 
+  /* the button that freezes the lake stops the stars too */
+  let visible = false;
+  if (window.Lake) window.Lake.watchers.push((frozen) => (frozen ? stop() : visible && start()));
+
   size();
   deal();
   /* settle a few steps so the first frame already looks like a cluster */
@@ -169,7 +177,7 @@
 
   if (!still && "IntersectionObserver" in window) {
     new IntersectionObserver(
-      (es) => es.forEach((e) => (e.isIntersecting ? start() : stop())),
+      (es) => es.forEach((e) => { visible = e.isIntersecting; visible ? start() : stop(); }),
       { rootMargin: "80px" }
     ).observe(root);
   } else if (!still) {

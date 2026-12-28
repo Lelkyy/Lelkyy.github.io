@@ -1,20 +1,19 @@
-/* Durak: symbols only, no copy anywhere in the board.
-   Linen faces, night and rose suits, dusk backs with a rose keyline, on a
-   felt of the palette's deepest tone. */
+/* Durak: symbols only, no copy anywhere in the board. Ice-white faces, red
+   backs, on a felt the colour of deep water. */
 
 .durak {
   --card-w: 76px;
   --card-h: 108px;
-  --card-face: #f2e9e4;
-  --card-ink: #22223b;
-  --card-red: #a26769;
-  --card-back: #4a4e69;
+  --card-face: var(--color-paper-2);
+  --card-ink: var(--color-ink);
+  --card-red: var(--color-brick);
+  --card-back: var(--color-accent);
   position: relative;
   overflow: hidden;
   padding: 20px;
-  border: 1px solid rgba(242, 233, 228, 0.12);
+  border: 1px solid var(--color-rule-deep);
   border-radius: var(--radius);
-  background: #2c2c4a;
+  background: var(--color-deep);
 }
 
 .durak-board {
@@ -47,7 +46,7 @@
   align-items: center;
   justify-content: center;
   padding: 10px;
-  border: 1px dashed rgba(242, 233, 228, 0.22);
+  border: 1px dashed var(--color-rule-deep);
   border-radius: 8px;
 }
 
@@ -64,7 +63,7 @@
   padding: 7px 8px;
   background: var(--card-face);
   color: var(--card-ink);
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--color-rule);
   border-radius: 6px;
   -webkit-user-select: none;
   user-select: none;
@@ -79,7 +78,7 @@
 
 .card .pip {
   font-family: var(--f-serif);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 1.05rem;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -99,12 +98,12 @@
 .card.red { color: var(--card-red); }
 .card.black { color: var(--card-ink); }
 
-/* face down: solid red with a keyline, so a fanned row of backs still reads
+/* face down: castle red with a keyline, so a fanned row of backs still reads
    as separate cards */
 .card.back {
   background: var(--card-back);
   border-color: var(--card-back);
-  box-shadow: inset 0 0 0 4px var(--card-back), inset 0 0 0 5px rgba(201, 173, 167, 0.75);
+  box-shadow: inset 0 0 0 4px var(--card-back), inset 0 0 0 5px var(--color-sky);
 }
 
 /* trump marker: a thin box inset in the card */
@@ -233,7 +232,7 @@
   position: relative;
   width: var(--card-w);
   height: var(--card-h);
-  border: 1px dashed rgba(242, 233, 228, 0.22);
+  border: 1px dashed var(--color-rule-deep);
   border-radius: 6px;
 }
 
@@ -252,7 +251,7 @@
   gap: 10px;
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid rgba(242, 233, 228, 0.12);
+  border-top: 1px solid var(--color-rule-deep);
 }
 
 .durak-btn {
@@ -260,7 +259,7 @@
   place-items: center;
   width: 50px;
   height: 50px;
-  border: 1px solid rgba(242, 233, 228, 0.3);
+  border: 1px solid var(--color-ice);
   border-radius: 8px;
   background: transparent;
   color: var(--linen);
@@ -304,7 +303,7 @@
   z-index: 8;
   display: grid;
   place-items: center;
-  background: rgba(34, 34, 59, 0.82);
+  background: color-mix(in oklab, var(--color-ink) 82%, transparent);
   animation: rise 0.3s ease both;
 }
 
@@ -319,7 +318,7 @@
   color: var(--rose);
   transform: rotate(-6deg);
   font-family: var(--f-sans);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 3.2rem;
   line-height: 1;
 }

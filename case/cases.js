@@ -35,15 +35,15 @@ const CASES = {
     picture: "Day one of the campaign: the guns are laid, the first flotilla is in range.",
     sections: [
       ["What it is", "A coastal-defence game. You hold a fortress against a campaign of named capital ships; you place the guns yourself, mark what to hit, and the enemy keeps sailing. Released on itch.io."],
-      ["How it is built", "Python and pygame, with the ships, the fortress and the sea drawn as sprites and the campaign scripted as a sequence of named engagements. A field manual inside the game explains the guns; a field-commands screen lets you give orders between salvos."],
+      ["How it is built", "Python, PyQt6 and OpenGL, with the ships, the fortress and the sea drawn as sprites and the campaign scripted as a sequence of named engagements. A field manual inside the game explains the guns; a field-commands screen lets you give orders between salvos."],
       ["What it taught", "Pacing. The first builds let you fire as fast as you could click, and every battle turned into noise. Reload timers and named ships are what made it play like a game."],
     ],
-    facts: [["Role", "Solo"], ["Stack", "Python, pygame"], ["Released", "itch.io"]],
+    facts: [["Role", "Solo"], ["Stack", "Python, PyQt6, OpenGL"], ["Released", "itch.io"]],
   },
   "durak": {
     picture: "A table open, a bout in progress.",
     sections: [
-      ["What it is", "Durak with thirty-six cards, trumps from the bottom of the deck, and the last player holding cards loses. Two ways to play: against the machine, behind the stack of cards in the corner of the page or on the Live page, or against a friend on the online table."],
+      ["What it is", "Durak with thirty-six cards, trumps from the bottom of the deck, and the last player holding cards loses. Two ways to play: against the machine, behind the stack of cards in the corner of the projects page, or against a friend on the online table."],
       ["Transfers", "Both games play perevodnoy durak. A defender who hasn't beaten anything yet may lay a card of the same rank beside the attack and hand the whole bout back. That works only while everything on the table is unbeaten, the other side has enough cards to answer, and there are fewer than six cards down. The machine transfers when it can."],
       ["How the online game works", "There is no server. One player hosts and reads out a six-letter code; the other joins with it and the two browsers talk directly over WebRTC, with PeerJS handling the introduction. The host owns the game: every move from either side goes through the same rules function on the host, which then sends the whole state to both."],
       ["What broke", "WebRTC with STUN alone works between two homes and fails behind anything that rewrites addresses, like a corporate proxy or some VPNs. A TURN relay would fix it, but it needs a metered key on a server, and the game has none. The machine also plays every transfer it can, which a person wouldn't."],
@@ -56,7 +56,6 @@ const CASES = {
       ["What it is", "Watches a chessboard on your screen, rebuilds the position, and says what to play. It draws the suggested move over the board and keeps an opening book for the first moves."],
       ["How it works", "A screen reader calibrated to the board's corners samples each square and matches it against the piece set. The position goes to an engine written in Python, and PyQt5 draws the suggested move over the screen."],
       ["What is next", "The Python engine was fine to depth four and too slow past it, so it is being ported to C++ and checked against the Python one move for move. The detector stays in Python. MoveGrade grew out of the same detector, reading the move list in the browser instead of the screen."],
-      ["The evaluation function", "A plain-language walk through how the engine scores a position will go here."],
     ],
     facts: [["Role", "Solo"], ["Stack", "Python, PyQt5, python-chess, C++"], ["Source", "private until it is finished"]],
   },
@@ -78,7 +77,7 @@ const CASES = {
       ["How it works", "PyMuPDF reads the page, and a staff and note reader turns the pixels into pitches and durations. A fingering pass then chooses strings and frets, a tuning that reaches the bass, and a capo if one helps. Output is engraved with LilyPond when it is installed and a built-in engraver when it isn't, and can be exported as MusicXML or MIDI."],
       ["Hearing it", "The editor plays the arrangement back and marks the moment being played in the tablature. A wrong pitch is far easier to hear than to see, so playback turned out to be the quickest way to find the reader's mistakes."],
     ],
-    facts: [["Role", "Solo"], ["Stack", "Python, PyMuPDF, MusicXML, LilyPond"], ["Source", "private until it is finished"]],
+    facts: [["Role", "Solo"], ["Stack", "Python, PyMuPDF, MusicXML, LilyPond"]],
   },
   "yt-grab": {
     picture: "The Download tab: a playlist URL, mp3 at 192 kbps, first ten items.",
@@ -125,7 +124,7 @@ const CASES = {
       ["The review", "The Critical Design Review, submitted on 31 January 2025, runs to 36 pages. It covers the mission, the payload, the ground station and the test campaign."],
       ["What came next", "The telemetry link was the first antenna I built. The Yagi-Uda radar is the one I built afterwards to do it properly."],
     ],
-    facts: [["Role", "Payload and radio"], ["Team", "Re-LAACS, seven people"], ["Year", "2024-25"]],
+    facts: [["Role", "Team lead, payload and radio"], ["Team", "Re-LAACS, seven people"], ["Year", "2024-25"]],
   },
   "yagi-uda-radar": {
     picture: "The 14.5 dBi Yagi-Uda on the bench.",
@@ -141,7 +140,7 @@ const CASES = {
       ["What it is", "Multilayer perceptrons written from scratch in NumPy, with no framework, trained at a range of sizes, learning rates and epoch counts to see how performance scales. The library is on PyPI as elkwork, and the write-up is a 57-page paper."],
       ["Results", "Bigger models scored better, with diminishing returns past a certain size. More epochs raised accuracy but made the larger models overfit. Higher learning rates converged faster and went unstable when pushed: the highest stable rate was 0.1 with sigmoid and 0.01 with ReLU. Cross-entropy beat mean squared error in every run."],
       ["The best model", "Built from those findings, it reached 98.51% on MNIST. That is 9.4% fewer errors than the best comparable result I could find: 1.49% against 1.63%."],
-      ["Companion", "The Drawer, below, is the same network reading a digit you draw, one layer at a time."],
+      ["Companion", "The Drawer (linked beside this) is the same network reading a digit you draw, one layer at a time."],
     ],
     facts: [["Role", "Solo"], ["Stack", "Python, NumPy, LaTeX"], ["Output", "57-page paper, PyPI package"], ["Paper", "April 2025"]],
   },
@@ -196,7 +195,6 @@ const CASE_ALIASES = { "globular-clusters": "open-clusters", "shellfall": "penum
   const c = CASES[slug] || { sections: [], facts: [] };
 
   document.title = p.title + " · Leonid Elkin";
-  document.getElementById("case-idx").textContent = String(i + 1).padStart(2, "0");
   const h = document.getElementById("case-title");
   h.textContent = p.title;
   h.dataset.text = p.title;
@@ -232,13 +230,19 @@ const CASE_ALIASES = { "globular-clusters": "open-clusters", "shellfall": "penum
     d.appendChild(dd);
     facts.appendChild(d);
   };
-  if (p.status) row("Status", el("span", "status " + p.status, STATUS_LABEL[p.status]));
+  if (p.status) row("Status", STATUS_LABEL[p.status]);
   (c.facts || []).forEach(([k, v]) => row(k, v));
-  if (p.tags && p.tags.length) row("Tags", p.tags.join(", "));
-  p.links.forEach((l) => row(l.name, linkEl(l)));
+    p.links.forEach((l) => row(l.name, linkEl(l)));
 
-  const prev = projects[i - 1], next = projects[i + 1];
+  const at = listed.indexOf(p);
+  const prev = listed[at - 1], next = at > -1 ? listed[at + 1] : null;
   const a1 = document.getElementById("case-prev"), a2 = document.getElementById("case-next");
-  if (prev) { a1.href = pageFor(prev); a1.textContent = "← " + prev.title; } else a1.remove();
-  if (next) { a2.href = pageFor(next); a2.textContent = next.title + " →"; } else a2.remove();
+  const step = (a, q, word) => {
+    if (!q) return a.remove();
+    a.href = pageFor(q);
+    a.append(el("span", null, word), q.title);
+  };
+  step(a1, prev, "Previous");
+  step(a2, next, "Next");
+  if (!prev && !next) document.querySelector(".case-nav").remove();
 })();

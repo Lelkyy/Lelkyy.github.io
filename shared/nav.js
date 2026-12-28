@@ -1,7 +1,4 @@
-/* The header. On a phone the links fold behind one Menu button. On the
- * home page the bar starts clear over the photograph and turns solid once
- * the page has scrolled past the top of it.
- */
+/* The header. On a phone the links fold behind one Menu button. */
 
 (function () {
   const head = document.querySelector(".site-head");
@@ -20,9 +17,4 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
   }
 
-  if (head && document.body.classList.contains("home")) {
-    const update = () => head.classList.toggle("solid", window.scrollY > 40);
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  }
 })();
