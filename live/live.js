@@ -22,7 +22,7 @@
   const started = {};
   const start = {
     movegrade() {
-      load("/case/movegrade-demo.js?v=5").then(() => {
+      load("/case/movegrade-demo.js?v=6").then(() => {
         if (window.mountMoveGradeDemo) window.mountMoveGradeDemo(document.getElementById("mg-root"));
       });
     },

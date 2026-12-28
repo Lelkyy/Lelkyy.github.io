@@ -1,6 +1,6 @@
 /* MoveGrade, live, on its own case page.
  *
- * The extension's panel is a plain web page (movegrade-demo/overlay/) and the
+ * The extension’s panel is a plain web page (movegrade-demo/overlay/) and the
  * engine is Stockfish compiled to WebAssembly, so the whole thing runs here in
  * an iframe with no extension installed. This file gives it a game: three
  * famous ones to pick from, a box for any PGN, and a pair of buttons to step
@@ -40,7 +40,7 @@
     box.className = "mg-demo";
     box.innerHTML = `
       <h2 class="display case-h">Try it here</h2>
-      <p>The panel below is the extension's own panel and the engine is the extension's own Stockfish, running in this page. Pick a game or paste a PGN, then step through it: each move is graded at depth four the moment it appears and re-graded as the search deepens.</p>
+      <p>The panel below is the extension’s own panel and the engine is the extension’s own Stockfish, running in this page. Pick a game or paste a PGN, then step through it: each move is graded at depth four the moment it appears and re-graded as the search deepens.</p>
       <div class="mg-controls">
         <select class="mg-game" aria-label="Game"></select>
         <button class="mg-btn" data-act="start" title="Start of game">|&larr;</button>

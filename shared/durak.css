@@ -1,18 +1,17 @@
-/* Durak: symbols only, no copy anywhere in the board. Ice-white faces, red
-   backs, on a felt the colour of deep water. */
+/* Durak: symbols only, no copy anywhere in the board. White faces, apricot
+   backs, on dark petrol. */
 
 .durak {
   --card-w: 76px;
   --card-h: 108px;
-  --card-face: var(--color-paper-2);
-  --card-ink: var(--color-ink);
-  --card-red: var(--color-accent);
+  --card-face: var(--color-sheet);
+  --card-ink: var(--color-sheet-ink);
+  --card-red: var(--color-card-red);
   --card-back: var(--color-accent);
   position: relative;
   overflow: hidden;
   padding: 20px;
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius);
   background: var(--color-paper-2);
 }
 
@@ -47,7 +46,6 @@
   justify-content: center;
   padding: 10px;
   border: 1px dashed var(--color-rule);
-  border-radius: 8px;
 }
 
 /* --- the card --- */
@@ -64,7 +62,7 @@
   background: var(--card-face);
   color: var(--card-ink);
   border: 1px solid var(--color-rule);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   -webkit-user-select: none;
   user-select: none;
   transition: transform 0.18s ease, opacity 0.18s;
@@ -98,7 +96,7 @@
 .card.red { color: var(--card-red); }
 .card.black { color: var(--card-ink); }
 
-/* face down: castle red with a keyline, so a fanned row of backs still reads
+/* face down: apricot with a keyline, so a fanned row of backs still reads
    as separate cards */
 .card.back {
   background: var(--card-back);
@@ -112,7 +110,6 @@
   position: absolute;
   inset: 3px;
   border: 1px solid currentColor;
-  border-radius: 4px;
   opacity: 0.4;
   pointer-events: none;
 }
@@ -221,7 +218,6 @@
   bottom: -11px;
   z-index: 3;
   padding: 1px 8px;
-  border-radius: 4px;
   background: var(--rose);
   color: var(--night);
   font-family: var(--f-mono);
@@ -233,7 +229,7 @@
   width: var(--card-w);
   height: var(--card-h);
   border: 1px dashed var(--color-rule);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
 }
 
 .discard-pile .card {
@@ -259,8 +255,7 @@
   place-items: center;
   width: 50px;
   height: 50px;
-  border: 1px solid var(--color-link);
-  border-radius: 8px;
+  border: 0;
   background: transparent;
   color: var(--linen);
   cursor: pointer;
@@ -303,7 +298,7 @@
   z-index: 8;
   display: grid;
   place-items: center;
-  background: color-mix(in oklab, var(--color-ink) 82%, transparent);
+  background: color-mix(in oklab, var(--color-paper) 82%, transparent);
   animation: rise 0.3s ease both;
 }
 
@@ -313,7 +308,6 @@
   gap: 14px;
   padding: 16px 32px;
   border: 4px solid var(--rose);
-  border-radius: 8px;
   background: var(--night);
   color: var(--rose);
   transform: rotate(-6deg);
