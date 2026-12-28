@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Leonid Elkin</title>
     <meta name="description" content="Leonid Elkin studies AI at UC San Diego and builds software and radios: a live map of the drone war, a chess extension, a naval game, two papers and a CanSat that flew." />
-    <meta name="theme-color" content="#0a1f27" />
+    <meta name="theme-color" content="#f7f3f5" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Leonid Elkin" />
     <meta property="og:description" content="Leonid Elkin studies AI at UC San Diego and builds software and radios: a live map of the drone war, a chess extension, a naval game, two papers and a CanSat that flew." />
@@ -21,12 +21,12 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,500,600&f[]=switzer@400,600&display=swap" />
-    <link rel="stylesheet" href="/shared/style.css?v=81" />
-    <link rel="stylesheet" href="/shared/home.css?v=81" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
+    <link rel="stylesheet" href="/shared/style.css?v=92" />
+    <link rel="stylesheet" href="/shared/home.css?v=92" />
 </head>
 
-<body class="home has-photo">
+<body class="home">
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
         <div class="wrap">
@@ -45,40 +45,38 @@
     </header>
 
     <main id="main">
-        <section class="hero">
-            <div class="shots" data-dust data-driven data-erode data-edge="0 0 0 0.34" data-slant="0.3">
+        <section class="photo hero" data-tone="d">
+            <div class="shots" data-dust data-driven data-erode data-edge="0 0 0 0.2">
                 <picture><source media="(max-width: 900px)" srcset="/previews/panoramas/moscow-city-1200.jpg" /><img class="is-on" src="/previews/panoramas/moscow-city.jpg" alt="Moscow at dusk from Sparrow Hills, the towers of Moscow City lit against the clouds" decoding="async" fetchpriority="high" /></picture>
                 <picture><source media="(max-width: 900px)" data-srcset="/previews/panoramas/tonbridge-1200.jpg" /><img data-src="/previews/panoramas/tonbridge.jpg" alt="Tonbridge School in Kent: the sandstone front and its gate tower across a striped lawn" decoding="async" /></picture>
                 <picture><source media="(max-width: 900px)" data-srcset="/previews/panoramas/san-diego-1200.jpg" /><img data-src="/previews/panoramas/san-diego.jpg" alt="Geisel Library at UC San Diego, a stepped glass building on concrete arms" decoding="async" /></picture>
             </div>
-            <div class="wrap">
-              <div class="over">
+            <div class="plate">
                 <h1>Leonid Elkin</h1>
                 <p class="lede">I study AI at UC San Diego and build software and radios.</p>
                 <div class="actions">
                     <a class="btn primary" href="/doc/?f=Documentation%2FLeonid_Elkin_Resume.pdf&amp;t=Leonid%20Elkin%20Resume">Read my résumé</a>
                     <a class="btn" href="#work">See my work</a>
                 </div>
-              </div>
             </div>
             <button class="pause btn small" type="button">Pause the slideshow</button>
         </section>
 
-        <section class="work" id="work" aria-label="Selected projects">
+        <section class="work" id="work" data-tone="d" aria-label="Selected projects">
             <div class="wrap">
                 <nav class="chooser" aria-label="Selected projects">
                     <ol>
-                        <li><a href="#strike-map">Drone Strike Map</a></li>
-                        <li><a href="#movegrade">MoveGrade</a></li>
-                        <li><a href="#penumbra">Penumbra</a></li>
-                        <li><a href="#triton-trails">Triton Trails</a></li>
-                        <li><a href="#cansat">CanSat 2025</a></li>
-                        <li><a href="#bach">Bach Arranger</a></li>
+                        <li><a href="#strike-map"><b>Drone Strike Map</b><span>A live map, used by 2,000+ people a month</span></a></li>
+                        <li><a href="#movegrade"><b>MoveGrade</b><span>A chess extension that grades your moves</span></a></li>
+                        <li><a href="#penumbra"><b>Penumbra</b><span>A naval strategy game on itch.io</span></a></li>
+                        <li><a href="#triton-trails"><b>Triton Trails</b><span>Walking directions for UC San Diego</span></a></li>
+                        <li><a href="#cansat"><b>CanSat 2025</b><span>A satellite the size of a drinks can</span></a></li>
+                        <li><a href="#bach"><b>Bach Arranger</b><span>3,445 guitar arrangements, free</span></a></li>
                     </ol>
                 </nav>
                 <div class="panels">
                     <div class="screen" data-dust data-driven data-edge="0.03 0.05 0.1 0.07"></div>
-                    <article class="work-item is-on" id="strike-map">
+                    <article class="work-item is-on" id="strike-map" data-tone="d">
                         <h3>Drone Strike Map</h3>
                         <figure data-dust data-driven data-edge="0.03 0.05 0.08 0.07"><img src="/previews/drone-strike-map.jpg" alt="The Drone Strike Map: one day of reported strikes across Ukraine and Russia, with sources listed at the side" width="960" height="492" loading="lazy" decoding="async" /></figure>
                         <div class="item-text">
@@ -90,7 +88,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="work-item" id="movegrade">
+                    <article class="work-item" id="movegrade" data-tone="c">
                         <h3>MoveGrade</h3>
                         <figure data-dust data-driven data-edge="0.03 0.05 0.08 0.07"><img src="/previews/movegrade.jpg?2" alt="MoveGrade’s panel calling a chess move a mistake, with the evaluation before and after" width="720" height="640" loading="lazy" decoding="async" /></figure>
                         <div class="item-text">
@@ -102,7 +100,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="work-item" id="penumbra">
+                    <article class="work-item" id="penumbra" data-tone="a">
                         <h3>Penumbra</h3>
                         <figure data-dust data-driven data-edge="0.03 0.05 0.08 0.07"><img src="/previews/shellfall.jpg" alt="Penumbra in play: warships on the horizon under a pale moon, with the gun controls below" width="960" height="540" loading="lazy" decoding="async" /></figure>
                         <div class="item-text">
@@ -114,7 +112,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="work-item" id="triton-trails">
+                    <article class="work-item" id="triton-trails" data-tone="b">
                         <h3>Triton Trails</h3>
                         <figure data-dust data-driven data-edge="0.03 0.05 0.08 0.07"><img src="/previews/triton-trails.jpg" alt="Triton Trails showing a five-minute walk across the UC San Diego campus" width="800" height="500" loading="lazy" decoding="async" /></figure>
                         <div class="item-text">
@@ -125,7 +123,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="work-item" id="cansat">
+                    <article class="work-item" id="cansat" data-tone="d">
                         <h3>CanSat 2025</h3>
                         <figure data-dust data-driven data-edge="0.03 0.05 0.08 0.07"><img src="/previews/cansat-2025.jpg" alt="The seven members of Team Re-LAACS on the launch site with their rocket and two hand-held antennas" width="960" height="540" loading="lazy" decoding="async" /></figure>
                         <div class="item-text">
@@ -137,7 +135,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="work-item" id="bach">
+                    <article class="work-item" id="bach" data-tone="c">
                         <h3>Bach Arranger</h3>
                         <figure data-dust data-driven data-edge="0.03 0.05 0.08 0.07"><img src="/previews/fuguesplit.jpg" alt="The opening of BWV 544 arranged as tablature for a band of guitars" width="960" height="269" loading="lazy" decoding="async" /></figure>
                         <div class="item-text">
@@ -169,11 +167,11 @@
         </section>
 
         <section class="research" id="research" aria-labelledby="research-title">
-            <div class="band" data-dust data-edge="0 0.22 0 0.4">
-                <picture><source media="(max-width: 900px)" srcset="/previews/panoramas/msu-1200.jpg" /><img src="/previews/panoramas/msu.jpg" alt="The main building of Moscow State University under broken cloud" decoding="async" loading="lazy" /></picture>
+            <div class="photo">
+                <picture data-dust data-edge="0 0.16 0 0.16"><source media="(max-width: 900px)" srcset="/previews/panoramas/msu-1200.jpg" /><img src="/previews/panoramas/msu.jpg" alt="The main building of Moscow State University under broken cloud" decoding="async" loading="lazy" /></picture>
+                <div class="plate"><h2 id="research-title">Two papers</h2></div>
             </div>
             <div class="wrap papers">
-                <div class="over"><h2 id="research-title">Two papers</h2></div>
                 <article>
                     <h3>How does a neural network scale?</h3>
                     <p>57 pages on a neural network library I wrote from scratch in NumPy, trained at many sizes to see what makes it better. The best model reached 98.51% on MNIST. The library is on PyPI as elkwork.</p>
@@ -240,9 +238,9 @@
             </ul>
         </div>
     </footer>
-    <script src="/shared/dust.js?v=81"></script>
-    <script src="/shared/home.js?v=81"></script>
-    <script src="/shared/nav.js?v=81"></script>
+    <script src="/shared/dust.js?v=92"></script>
+    <script src="/shared/home.js?v=92"></script>
+    <script src="/shared/nav.js?v=92"></script>
 </body>
 
 </html>
