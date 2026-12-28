@@ -11,9 +11,9 @@
   position: relative;
   overflow: hidden;
   padding: 20px;
-  border: 1px solid var(--color-rule-deep);
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius);
-  background: var(--color-deep);
+  background: var(--color-paper-2);
 }
 
 .durak-board {
@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: center;
   padding: 10px;
-  border: 1px dashed var(--color-rule-deep);
+  border: 1px dashed var(--color-rule);
   border-radius: 8px;
 }
 
@@ -103,7 +103,7 @@
 .card.back {
   background: var(--card-back);
   border-color: var(--card-back);
-  box-shadow: inset 0 0 0 4px var(--card-back), inset 0 0 0 5px var(--color-sky);
+  box-shadow: inset 0 0 0 4px var(--card-back), inset 0 0 0 5px var(--color-ink);
 }
 
 /* trump marker: a thin box inset in the card */
@@ -232,7 +232,7 @@
   position: relative;
   width: var(--card-w);
   height: var(--card-h);
-  border: 1px dashed var(--color-rule-deep);
+  border: 1px dashed var(--color-rule);
   border-radius: 6px;
 }
 
@@ -251,7 +251,7 @@
   gap: 10px;
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid var(--color-rule-deep);
+  border-top: 1px solid var(--color-rule);
 }
 
 .durak-btn {
@@ -259,7 +259,7 @@
   place-items: center;
   width: 50px;
   height: 50px;
-  border: 1px solid var(--color-ice);
+  border: 1px solid var(--color-link);
   border-radius: 8px;
   background: transparent;
   color: var(--linen);

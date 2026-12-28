@@ -35,8 +35,8 @@
   const ESCAPE = 1.5;   // multiples of the band's half-diagonal
 
   const css = getComputedStyle(document.documentElement);
-  const STAR = css.getPropertyValue("--color-sky").trim();
-  const PAIR = css.getPropertyValue("--color-gold").trim();
+  const STAR = css.getPropertyValue("--color-ink").trim();
+  const PAIR = css.getPropertyValue("--color-accent").trim();
 
   let stars = [];
   let escaped = 0;

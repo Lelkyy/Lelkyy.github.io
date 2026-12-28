@@ -17,4 +17,11 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
   }
 
+  /* on a page that opens with a photograph the bar is clear until you scroll */
+  if (head && document.querySelector(".hero, .photo")) {
+    const over = () => head.classList.toggle("is-over", window.scrollY < 24 && !head.classList.contains("open"));
+    window.addEventListener("scroll", over, { passive: true });
+    if (btn) btn.addEventListener("click", over);
+    over();
+  }
 })();

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Project Euler · Leonid Elkin</title>
     <meta name="description" content="Leonid Elkin's Project Euler solutions in Python. Read each one and run it in your browser." />
-    <meta name="theme-color" content="#f5f8fc" />
+    <meta name="theme-color" content="#0a1f27" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Project Euler · Leonid Elkin" />
     <meta property="og:description" content="Leonid Elkin's Project Euler solutions in Python. Read each one and run it in your browser." />
@@ -21,12 +21,12 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@400,500,600&f[]=switzer@400,600&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" />
-    <link rel="stylesheet" href="/shared/style.css?v=62" />
+    <link rel="stylesheet" href="/shared/style.css?v=73" />
 </head>
 
-<body>
+<body class="has-photo">
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
         <div class="wrap">
@@ -46,12 +46,12 @@
 
     <main id="main">
         <section class="photo page-hero">
-            <picture><source media="(max-width: 900px)" srcset="/previews/panoramas/tonbridge-1200.jpg" /><img src="/previews/panoramas/tonbridge.jpg" alt="" decoding="async" fetchpriority="high" /></picture>
-            <div class="plate">
+            <picture data-dust data-erode data-edge="0 0 0 0.4" data-slant="0.24"><source media="(max-width: 900px)" srcset="/previews/panoramas/tonbridge-1200.jpg" /><img src="/previews/panoramas/tonbridge.jpg" alt="" decoding="async" fetchpriority="high" /></picture>
+            <div class="plate"><div class="over">
                 <a class="back" href="/projects/">All projects</a>
                     <h1>Project Euler</h1>
                 <p class="lede"><span id="euler-count">69 problems</span> solved in Python. Run any of them here. Answers aren't printed, as Project Euler asks.</p>
-            </div>
+            </div></div>
         </section>
 
         <section class="page-body">
@@ -100,7 +100,8 @@
 
     <script src="/data/euler-solutions.js"></script>
     <script src="/shared/solutions.js"></script>
-    <script src="/shared/nav.js?v=62"></script>
+    <script src="/shared/dust.js?v=73"></script>
+    <script src="/shared/nav.js?v=73"></script>
 </body>
 
 </html>

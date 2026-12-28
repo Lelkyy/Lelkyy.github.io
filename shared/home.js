@@ -1,67 +1,43 @@
-/* The home page: the three places, the project chooser and the address. */
+/* The home page: the slideshow, the projects and the address. */
 (function () {
   "use strict";
 
-  /* ---------- Moscow, Tonbridge, San Diego ---------- */
+  /* ---------- Moscow, Tonbridge, San Diego, round again ---------- */
 
-  (function places() {
-    const hero = document.querySelector(".hero");
-    const shots = Array.from(hero.querySelectorAll("[data-place]"));
-    const tabs = hero.querySelector(".place-tabs");
-    const buttons = Array.from(tabs.querySelectorAll("button"));
-    let on = 0, timer = 0, seen = true, wanted = 0;
-    tabs.hidden = false;
+  (function slides() {
+    const host = document.querySelector(".hero .shots");
+    const shots = Array.from(host.querySelectorAll("img"));
+    const HOLD = 5200, SECS = 2.8;
+    let on = 0, seen = true, over = false;
 
-    /* the second and third photographs are only fetched once the page is up */
-    function fetched(i) {
-      const s = shots[i], img = s.querySelector("img");
-      s.querySelectorAll("source[data-srcset]").forEach((x) => { x.srcset = x.dataset.srcset; delete x.dataset.srcset; });
-      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
-      return Dust.ready(img);
-    }
-
-    function show(i) {
-      if (i === on) return;
-      const from = shots[on], to = shots[i];
-      to.hidden = false;
-      Dust.leave(from.querySelector("img"));
-      from.hidden = true;
+    async function next() {
+      /* a photograph that will not load is passed over */
+      let i = (on + 1) % shots.length;
+      while (i !== on && !(await Dust.load(shots[i]))) i = (i + 1) % shots.length;
+      if (i === on || !seen || over || document.hidden) return void setTimeout(next, 900);
+      const f = Dust.frame(host);
+      if (f) f.show(shots[i], { secs: SECS });
+      shots[on].classList.remove("is-on");
+      shots[i].classList.add("is-on");
       on = i;
-      buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      Dust.load(shots[(on + 1) % shots.length]);
+      setTimeout(next, HOLD + SECS * 1000);
     }
 
-    buttons.forEach((b, i) => b.addEventListener("click", async () => {
-      clearTimeout(timer);
-      timer = -1;
-      wanted = i;
-      buttons.forEach((x, k) => x.setAttribute("aria-pressed", String(k === i)));
-      /* the photograph on screen stays until the next one has arrived, and a
-         later choice wins over an earlier one that is still loading */
-      const ok = await fetched(i);
-      if (wanted !== i) return;
-      if (ok) show(i);
-      else buttons.forEach((x, k) => x.setAttribute("aria-pressed", String(k === on)));
-    }));
-
-    /* played once, in order, and it rests on San Diego. Choosing a place, or
-       asking for less motion, stops it. */
-    function next() {
-      timer = setTimeout(async () => {
-        if (!seen || document.hidden) return next();
-        if (!(await fetched(on + 1)) || timer === -1) return;
-        show(on + 1);
-        if (on < shots.length - 1) next();
-      }, 3800);
-    }
-    new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.4 }).observe(hero);
-    window.addEventListener("load", async () => {
-      const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-      for (let i = 0; i < shots.length; i++) {
-        await new Promise((r) => idle(r));
-        await fetched(i);
-      }
-      if (timer === 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) next();
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe(host);
+    Dust.load(shots[0]).then((ok) => {
+      const f = ok && Dust.frame(host);
+      if (f) f.show(shots[0]);
     });
+
+    /* a reader using the keyboard can stop it; the button shows on focus */
+    const pause = document.querySelector(".pause");
+    pause.addEventListener("click", () => {
+      over = !over;
+      pause.textContent = over ? "Play the slideshow" : "Pause the slideshow";
+    });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) pause.remove();
+    else window.addEventListener("load", () => setTimeout(next, HOLD));
   })();
 
   /* ---------- the projects: a list, and the one you picked ---------- */
@@ -70,28 +46,42 @@
     const work = document.getElementById("work");
     const links = Array.from(work.querySelectorAll(".chooser a"));
     const items = Array.from(work.querySelectorAll(".work-item"));
+    const screen = work.querySelector(".screen");
     const wide = window.matchMedia("(min-width: 961px)");
-    let on = 0, pick = 0;
+    let on = 0, pick = 0, drawn = false;
+
+    /* on a wide window all six pictures share one frame, so one can blow away
+       into the next. On a phone each project keeps its own picture. */
+    const pictures = items.map((x) => x.querySelector("img"));
+    const homes = items.map((x) => x.querySelector("figure"));
+    function arrange() {
+      if (!wide.matches) { pictures.forEach((p, i) => homes[i].appendChild(p)); return; }
+      pictures.forEach((p) => screen.appendChild(p));
+    }
 
     function show(i) {
-      if (i === on || i < 0) return;
-      const from = items[on], to = items[i];
-      to.classList.add("is-on");
-      if (wide.matches) Dust.leave(from.querySelector("img"));
-      from.classList.remove("is-on");
-      on = i;
-      work.dataset.tone = to.dataset.tone;
+      if (i < 0) return;
+      const f = wide.matches && Dust.frame(screen);
+      if (f && drawn) f.show(pictures[i], { secs: 1.5 });
+      pictures.forEach((p, k) => p.classList.toggle("is-on", k === i));
+      items[on].classList.remove("is-on");
+      items[i].classList.add("is-on");
       links.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      on = i;
+    }
+
+    async function choose(i) {
+      pick = i;
+      /* the words should not wait long for a picture */
+      await Promise.race([Dust.load(pictures[i]), new Promise((r) => setTimeout(r, 400))]);
+      if (pick === i && i !== on) show(i);
     }
 
     links.forEach((a, i) => {
-      a.addEventListener("click", async (e) => {
+      a.addEventListener("click", (e) => {
         if (!wide.matches) return;
         e.preventDefault();
-        /* the words should not wait long for a picture */
-        pick = i;
-        await Promise.race([Dust.ready(items[i].querySelector("img")), new Promise((r) => setTimeout(r, 400))]);
-        if (pick === i) show(i);
+        choose(i);
         history.replaceState(null, "", a.hash);
       });
       a.addEventListener("keydown", (e) => {
@@ -110,31 +100,49 @@
       show(i);
       if (wide.matches) work.scrollIntoView({ behavior: "instant" });
     }
+
     work.classList.add("is-live");
-    links[0].setAttribute("aria-current", "true");
+    arrange();
+    wide.addEventListener("change", arrange);
+    show(0);
     window.addEventListener("hashchange", arrive);
     arrive();
-    window.addEventListener("load", arrive, { once: true });   /* after the browser's own jump */
+    window.addEventListener("load", arrive, { once: true });
 
-    new IntersectionObserver((es, o) => {
-      if (!es.some((e) => e.isIntersecting)) return;
+    new IntersectionObserver(async ([e], o) => {
+      if (!e.isIntersecting) return;
       o.disconnect();
-      if (wide.matches) items.forEach((x) => Dust.ready(x.querySelector("img")));
-    }, { rootMargin: "400px" }).observe(work);
+      if (!wide.matches) {
+        homes.forEach((h, i) => {
+          new IntersectionObserver(async ([x], oo) => {
+            if (!x.isIntersecting) return;
+            oo.disconnect();
+            const f = Dust.frame(h);
+            if (f && (await Dust.load(pictures[i]))) f.show(pictures[i], { gather: true, secs: 1.4 });
+          }, { threshold: 0.2 }).observe(h);
+        });
+        return;
+      }
+      await Dust.load(pictures[on]);
+      const f = Dust.frame(screen);
+      if (f) { drawn = true; f.show(pictures[on], { gather: true, secs: 1.8 }); }
+      pictures.forEach((p) => Dust.load(p));
+    }, { threshold: 0.12 }).observe(work);
   })();
 
   /* ---------- the address ---------- */
 
   const copy = document.getElementById("copy-mail");
   if (navigator.clipboard) {
-    copy.hidden = false;
+    const said = document.getElementById("copy-said");
     let t = 0;
+    copy.hidden = false;
     copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(document.getElementById("mail").textContent); } catch (e) { return; }
       copy.textContent = "Copied";
-      document.getElementById("copy-said").textContent = "Address copied";
+      said.textContent = "Address copied";
       clearTimeout(t);
-      t = setTimeout(() => { copy.textContent = "Copy address"; document.getElementById("copy-said").textContent = ""; }, 2000);
+      t = setTimeout(() => { copy.textContent = "Copy address"; said.textContent = ""; }, 2000);
     });
   }
 })();
