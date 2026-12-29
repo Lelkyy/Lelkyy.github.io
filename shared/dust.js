@@ -10,8 +10,9 @@
  *
  * Pictures you scroll to are not on a clock. How whole one is depends only on
  * where it stands in the window: it gathers as it rises, as fast as you scroll,
- * stops when you stop and comes apart again if you go back. Only a change of
- * picture (the slideshow, picking a project) takes a set time.
+ * and stops when you stop. What has gathered stays gathered: scrolling never
+ * takes a picture apart. Only a change of picture does (the slideshow, picking
+ * a project), and that takes a set time.
  *
  * The <img> stays in the page for readers, search engines and printers. If
  * WebGL is missing or the visitor asks for less motion, the stylesheet fades
@@ -25,7 +26,7 @@
   attribute vec2 a;
   uniform vec2 uRes, uPos, uGrid, uWind;
   uniform vec4 uEdge;
-  uniform float uCell, uDpr, uP, uTime, uErode, uSlant;
+  uniform float uCell, uDpr, uP, uTime, uSlant;
   varying vec2 vCell;
   varying float vA, vGrain, vSize;
   float hash(vec2 q) { q = fract(q * vec2(.1031, .1030)); q += dot(q, q.yx + 33.33); return fract((q.x + q.y) * q.x); }
@@ -41,7 +42,7 @@
     /* how near the edge this cell is, 0 inside to 1 at the border. The line is
        bent by slow noise so it never runs straight */
     vec4 w = uEdge;
-    w.w += uSlant * (1. - g.x) + uErode;
+    w.w += uSlant * (1. - g.x);
     vec4 side = vec4(g.x, g.y, 1. - g.x, 1. - g.y);
     float bend = (noise(q * .007) - .5) * .75 + (noise(q * .023 + 9.) - .5) * .35;
     vec4 far = side / max(w, .0001);
@@ -107,7 +108,7 @@
     float grain = 1. - smoothstep(.36, .5, length(gl_PointCoord - .5));
     gl_FragColor = vec4(texture2D(uTex, uv).rgb, 1.) * vA * mix(1., grain, vGrain);
   }`;
-  const NAMES = ["uRes", "uPos", "uGrid", "uWind", "uEdge", "uCell", "uDpr", "uP", "uTime", "uErode", "uSlant", "uCrop", "uSpan"];
+  const NAMES = ["uRes", "uPos", "uGrid", "uWind", "uEdge", "uCell", "uDpr", "uP", "uTime", "uSlant", "uCrop", "uSpan"];
 
   class Frame {
     constructor(host) {
@@ -140,10 +141,10 @@
       this.slant = Number(host.dataset.slant || 0);
       this.textures = new Map();
       this.key = "";
-      this.erode = 0;
       this.now = null;      /* the picture showing */
       this.gone = null;     /* the one leaving */
       this.byScroll = false;
+      this.least = 1;       /* the most whole it has been */
       this.clock = Math.random() * 20;
       this.seen = false;
       this.running = false;
@@ -224,7 +225,6 @@
       gl.uniform1f(u.uDpr, this.dpr);
       gl.uniform1f(u.uP, p);
       gl.uniform1f(u.uTime, this.clock);
-      gl.uniform1f(u.uErode, this.erode);
       gl.uniform1f(u.uSlant, this.slant);
       gl.uniform4fv(u.uCrop, s.crop);
       gl.uniform2f(u.uSpan, s.pw / s.cell, s.ph / s.cell);
@@ -252,7 +252,7 @@
         if (this.byScroll) {
           /* a wheel moves in steps, so follow it closely rather than exactly */
           const s = this.now;
-          s.to = this.apart();
+          s.to = this.least = Math.min(this.least, this.apart());
           s.p += (s.to - s.p) * (1 - Math.exp(-dt * 16));
           if (Math.abs(s.to - s.p) < 0.002) s.p = s.to;
         }
@@ -261,9 +261,8 @@
           s.p = s.to > s.p ? Math.min(s.p + dt / s.secs, s.to) : Math.max(s.p - dt / s.secs, s.to);
         });
         /* the idle drift is slow: half the frames will do, and it spares batteries */
-        const busy = this.gone || this.now.to !== this.now.p || this.worn !== this.erode;
+        const busy = this.gone || this.now.to !== this.now.p;
         if (this.gone && this.gone.p >= 1) this.gone = null;
-        this.worn = this.erode;
         this.odd = !this.odd;
         if (busy || this.odd) this.paint();
         requestAnimationFrame(step);
@@ -288,7 +287,7 @@
       const first = !this.now;
       if (this.now) this.gone = Object.assign(this.now, { to: 1, secs });
       this.byScroll = byScroll;
-      this.now = { img, p: !byScroll ? 0 : first ? 1 : this.apart(), to: 0, secs };
+      this.now = { img, p: !byScroll ? 0 : first ? 1 : this.least, to: 0, secs };
       this.measure();
       this.paint();
       this.host.classList.add("is-dust");
@@ -342,15 +341,4 @@
   document.querySelectorAll("[data-dust]:not([data-driven])").forEach((host) => {
     Dust.arrive(host, () => host.querySelector("img"));
   });
-
-  /* scrolling a page's opening photograph away wears it down */
-  const opening = document.querySelector("[data-erode]");
-  if (opening) {
-    const wear = () => {
-      const f = Dust.frame(opening);
-      if (f) f.erode = Math.min(Math.max(window.scrollY / opening.offsetHeight, 0), 1) * 0.75;
-    };
-    window.addEventListener("scroll", wear, { passive: true });
-    wear();
-  }
 })();
