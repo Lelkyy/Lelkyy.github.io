@@ -127,8 +127,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* where one ground meets the next, the upper one crumbles over the lower, with
    the same grain as the photographs. The colour is the upper section's own. */
-.falls { position: relative; }
-.falls::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 1px); height: var(--fall, clamp(56px, 7vw, 112px)); background: var(--ground, var(--color-page)); -webkit-mask: url("edge.webp?2") var(--shift, 0px) 0 / auto 100% repeat-x; mask: url("edge.webp?2") var(--shift, 0px) 0 / auto 100% repeat-x; pointer-events: none; transition: inherit; }
+.falls { position: relative; --fall: clamp(56px, 7vw, 112px); }
+.falls::after, .lands::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 1px); height: var(--fall); background: var(--ground, var(--color-page)); -webkit-mask: url("edge.webp?2") var(--shift, 0px) 0 / auto 100% repeat-x; mask: url("edge.webp?2") var(--shift, 0px) 0 / auto 100% repeat-x; pointer-events: none; transition: inherit; }
+/* the same, drawn by the lower section when the upper one is plain page */
+.lands::before { top: -1px; background: var(--color-page); }
 
 .site-foot { background: var(--color-bed); font-size: var(--text-sm); }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-xl); padding-block: clamp(72px, 7vw, 112px) var(--space-lg); }

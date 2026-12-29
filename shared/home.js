@@ -43,7 +43,7 @@
   /* ---------- the projects: a list, and the one you picked ---------- */
 
   (function chooser() {
-    const work = document.getElementById("work"), hero = document.querySelector(".hero");
+    const work = document.getElementById("work");
     const links = Array.from(work.querySelectorAll(".chooser a"));
     const items = Array.from(work.querySelectorAll(".work-item"));
     const screen = work.querySelector(".screen");
@@ -63,8 +63,8 @@
       if (i < 0) return;
       const f = wide.matches && Dust.frame(screen);
       if (f && drawn) f.show(pictures[i], { secs: 1.5 });
-      /* each project has its own ground, and the hero dissolves into it */
-      work.dataset.tone = hero.dataset.tone = items[i].dataset.tone;
+      /* each project has its own ground */
+      work.dataset.tone = items[i].dataset.tone;
       pictures.forEach((p, k) => p.classList.toggle("is-on", k === i));
       items[on].classList.remove("is-on");
       items[i].classList.add("is-on");
