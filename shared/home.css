@@ -33,9 +33,15 @@
 .chooser { display: none; }
 
 @media (min-width: 961px) {
+  /* here one ground turns into the next, so they are deep shades of the palette,
+     all about as dark as the green: only the hue moves and the words stay white */
+  .hero[data-tone], .is-live[data-tone] { --on: #ffffff; transition: background-color 1.3s ease-in-out; }
+  .hero[data-tone="a"], .is-live[data-tone="a"] { --ground: #584650; }
+  .hero[data-tone="b"], .is-live[data-tone="b"] { --ground: #4c5224; }
+  .hero[data-tone="c"], .is-live[data-tone="c"] { --ground: #6d2c36; }
   .is-live > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(var(--space-xl), 5vw, var(--space-3xl)); align-items: center; }
   .is-live .chooser { display: block; margin-left: calc(-1 * var(--edge)); --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
-  .chooser a { display: block; padding: var(--space-md) var(--space-lg) var(--space-md) var(--edge); border-radius: 0 calc(var(--round) / 2) 0 0; text-decoration: none; }
+  .chooser a { display: block; padding: var(--space-md) var(--space-lg) var(--space-md) var(--edge); border-radius: 0 calc(var(--round) / 2) 0 0; text-decoration: none; transition: background-color var(--dur-long) ease, color var(--dur-long) ease; }
   .chooser b { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 1.5vw + 0.75rem, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
   .chooser span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); }
   .chooser a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
