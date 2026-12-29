@@ -125,8 +125,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- footer ---------- */
 
+/* where one ground meets the next, the upper one crumbles over the lower, with
+   the same grain as the photographs. The colour is the upper section's own. */
+.falls { position: relative; }
+.falls::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 1px); height: var(--fall, clamp(56px, 7vw, 112px)); background: var(--ground, var(--color-page)); -webkit-mask: url("edge.webp?2") var(--shift, 0px) 0 / auto 100% repeat-x; mask: url("edge.webp?2") var(--shift, 0px) 0 / auto 100% repeat-x; pointer-events: none; transition: inherit; }
+
 .site-foot { background: var(--color-bed); font-size: var(--text-sm); }
-.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-xl); padding-block: var(--space-lg); }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-xl); padding-block: clamp(72px, 7vw, 112px) var(--space-lg); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .foot-links a { display: inline-flex; align-items: center; min-height: 32px; text-decoration-color: transparent; }
 .foot-links a:hover { text-decoration-color: currentColor; }

@@ -323,15 +323,17 @@
   };
 
   /* load a picture before it is reached, then leave it to the scroll. One that
-     is mostly in view when the page opens is simply there. */
+     is already in view at the top of the page is simply there. */
   window.Dust.arrive = (host, img, ready) => {
-    const r = host.getBoundingClientRect();
-    const open = window.scrollY < 10 && r.top + r.height * 0.4 < window.innerHeight;
     const near = new IntersectionObserver(async ([e]) => {
       if (!e.isIntersecting) return;
       near.disconnect();
       const f = Dust.frame(host);
-      if (f && (await Dust.load(img()))) f.show(img(), { byScroll: !open });
+      if (f && (await Dust.load(img()))) {
+        /* measured now, when everything above it has its size */
+        const open = host.getBoundingClientRect().top + window.scrollY < window.innerHeight * 0.9;
+        f.show(img(), { byScroll: !open });
+      }
       if (ready) ready();
     }, { rootMargin: "100% 0px" });
     near.observe(host);

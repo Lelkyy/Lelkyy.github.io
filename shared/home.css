@@ -2,7 +2,7 @@
 
 /* ---------- hero: a place, and the name in a box on it ---------- */
 
-.hero { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: clamp(560px, calc(100svh - var(--head-h)), 1040px); padding-bottom: clamp(var(--space-xl), 9svh, 104px); overflow: clip; background: var(--ground); transition: background-color var(--dur-long) var(--ease-out); }
+.hero { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: clamp(540px, calc(100svh - var(--head-h) - 48px), 1000px); overflow: clip; background: var(--ground); transition: background-color var(--dur-long) var(--ease-out); }
 .shots { position: absolute; inset: 0; }
 .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: 0; -webkit-mask-image: linear-gradient(var(--color-ink) 82%, transparent); mask-image: linear-gradient(var(--color-ink) 82%, transparent); transition: opacity 900ms ease; }
 .shots img.is-on { opacity: 1; }
@@ -50,6 +50,7 @@
   /* the wrong shape to crop */
   .screen img[src*="movegrade"], .screen img[src*="fuguesplit"] { object-fit: contain; object-position: center; }
   .is-live .work-item figure { display: none; }
+  .work-item::after { content: none; }
   .is-live .work-item { grid-area: 2 / 1; visibility: hidden; opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
   .is-live .work-item.is-on { visibility: visible; opacity: 1; }
   .is-live .work-item h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -64,8 +65,10 @@
 }
 @media (max-width: 960px) {
   .work { background: none; }
+  .work::after { content: none; }
+  .work-item { --fall: 72px; }
   .work > .wrap { max-width: none; padding: 0; }
-  .work-item { padding: var(--space-xl) var(--gutter) var(--space-2xl); background: var(--ground); color: var(--on); --color-focus: var(--on); }
+  .work-item { padding: 84px var(--gutter) var(--space-2xl); background: var(--ground); color: var(--on); --color-focus: var(--on); }
   .work-item h3 { margin-bottom: var(--space-md); font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1; }
   .screen { display: none; }
   /* the space is kept before the picture loads, so the page never jumps */
@@ -75,6 +78,16 @@
   .work-item figure img { width: 100%; height: 100%; }
   .item-text { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
 }
+
+/* the same edge, met at a different place each time */
+.research { --shift: -340px; }
+.about { --shift: -810px; }
+.contact { --shift: -1190px; }
+#movegrade { --shift: -260px; }
+#penumbra { --shift: -540px; }
+#triton-trails { --shift: -130px; }
+#cansat { --shift: -700px; }
+#bach { --shift: -420px; }
 
 /* ---------- the shorter list ---------- */
 
@@ -96,7 +109,7 @@
 
 /* ---------- about ---------- */
 
-.about { background: var(--wada-a); color: var(--on-a); --color-focus: var(--on-a); }
+.about { --ground: var(--wada-a); background: var(--ground); color: var(--on-a); --color-focus: var(--on-a); }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--space-xl) clamp(var(--space-xl), 5vw, var(--space-3xl)); align-items: start; padding-block: clamp(var(--space-3xl), 9vw, 128px); }
 .about .school { position: relative; }
 .about .school .dust { inset: -6% -20% -6% -6%; width: 126%; height: 112%; }
@@ -110,8 +123,8 @@
 
 /* ---------- contact ---------- */
 
-.contact { background: var(--wada-b); color: var(--on-b); --color-focus: var(--on-b); }
-.contact .wrap { padding-block: clamp(var(--space-2xl), 8vw, var(--space-3xl)); }
+.contact { --ground: var(--wada-b); background: var(--ground); color: var(--on-b); --color-focus: var(--on-b); }
+.contact .wrap { padding-block: clamp(var(--space-3xl), 11vw, 160px) clamp(var(--space-2xl), 8vw, var(--space-3xl)); }
 .contact h2 { font-size: clamp(1.75rem, 7.6vw, 7rem); letter-spacing: -0.02em; }
 .contact h2 a { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; text-decoration-color: transparent; }
 .contact h2 a:hover { text-decoration-color: currentColor; }
@@ -131,7 +144,7 @@
   .screen { width: min(100%, 42svh * 16 / 9); }
 }
 @media (max-width: 860px) {
-  .hero { min-height: min(100svh - var(--head-h), 820px); padding-bottom: var(--space-xl); }
+  .hero { min-height: min(100svh - var(--head-h) - 40px, 800px); }
   .hero .plate { width: calc(100% - var(--space-lg)); padding-right: var(--space-md); }
   .hero .btn { padding-inline: var(--space-md); }
   .hero h1 { font-size: min((100vw - 2 * var(--gutter) - var(--space-lg)) / 6.4, 6rem); }
