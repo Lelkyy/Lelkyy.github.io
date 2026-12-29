@@ -3,11 +3,15 @@
 /* ---------- hero: a place, and the name in a box on it ---------- */
 
 .hero { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: clamp(540px, calc(100svh - var(--head-h) - 48px), 1000px); overflow: clip; background: var(--ground); transition: background-color var(--dur-long) var(--ease-out); }
-.shots { position: absolute; inset: 0; }
+/* the foot of the name box turns transparent over this distance. The photograph
+   stops above it, so only the ground shows through */
+.hero { --melt: 44px; }
+.shots { position: absolute; inset: 0 0 var(--melt); }
 .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: 0; -webkit-mask-image: linear-gradient(var(--color-ink) 82%, transparent); mask-image: linear-gradient(var(--color-ink) 82%, transparent); transition: opacity 900ms ease; }
 .shots img.is-on { opacity: 1; }
 .shots.is-dust img { visibility: hidden; }
-.hero .plate { z-index: var(--z-raised); max-width: none; padding-bottom: clamp(var(--space-lg), 2.6vw, var(--space-xl)); border-radius: 0 var(--round) 0 0; }
+.hero .plate { z-index: var(--z-raised); max-width: none; padding-bottom: calc(var(--melt) + var(--space-md)); background: none; }
+.hero .plate::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-page); border-radius: 0 var(--round) 0 0; -webkit-mask-image: linear-gradient(to top, transparent, var(--color-ink) var(--melt)); mask-image: linear-gradient(to top, transparent, var(--color-ink) var(--melt)); }
 /* the name is 6.4em wide */
 .hero h1 { font-size: clamp(2.75rem, 6.9vw, 7.25rem); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
 .hero .lede { max-width: 30ch; margin-top: var(--space-md); font-size: clamp(1.25rem, 0.9vw + 1rem, 1.75rem); line-height: 1.3; }
