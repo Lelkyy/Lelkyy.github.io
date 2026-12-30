@@ -42,7 +42,7 @@
   .work > .wrap { padding-top: calc(var(--fall) + var(--space-xl)); }
   .is-live > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(var(--space-xl), 5vw, var(--space-3xl)); align-items: center; }
   .is-live .chooser { display: block; margin-left: calc(-1 * var(--edge)); --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
-  .chooser a { display: block; padding: var(--space-md) var(--space-lg) var(--space-md) var(--edge); border-radius: 0 calc(var(--round) / 2) 0 0; text-decoration: none; transition: background-color var(--dur-long) ease, color var(--dur-long) ease; }
+  .chooser a { display: block; padding: var(--space-md) var(--space-lg) var(--space-md) var(--edge); text-decoration: none; transition: background-color var(--dur-long) ease, color var(--dur-long) ease; }
   .chooser b { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 1.5vw + 0.75rem, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
   .chooser span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); }
   .chooser a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
@@ -109,7 +109,7 @@
 
 .research .photo { min-height: clamp(460px, 92svh, 880px); }
 .research .photo img { object-position: 50% 30%; -webkit-mask-image: linear-gradient(transparent, var(--color-ink) 16%, var(--color-ink) 84%, transparent); mask-image: linear-gradient(transparent, var(--color-ink) 16%, var(--color-ink) 84%, transparent); }
-.research .plate { padding-bottom: 0; }
+.research .plate { padding-bottom: 0; border-radius: 0; }
 .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) clamp(var(--space-xl), 5vw, var(--space-3xl)); padding-block: var(--space-xl) clamp(var(--space-3xl), 9vw, 128px); }
 .papers article { border-top: 2px solid var(--color-ink); padding-top: var(--space-md); }
 .papers p { max-width: 54ch; margin: var(--space-sm) 0 var(--space-lg); }

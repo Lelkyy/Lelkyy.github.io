@@ -38,7 +38,7 @@
   --container: 1360px; --gutter: 56px; --gap-columns: 40px;
   --head-h: 64px;
   --radius: 0; --radius-card: 3px; /* playing cards */
-  --round: clamp(28px, 4vw, 60px);   /* the one corner of a box that cuts into a photograph */
+  --round: clamp(28px, 4vw, 60px);   /* one corner a page: the title box, where it cuts into the opening photograph */
   --z-raised: 10; --z-nav: 300; --z-panel: 400; --z-skip: 600;
 
   /* names the older scripts' styles read */
