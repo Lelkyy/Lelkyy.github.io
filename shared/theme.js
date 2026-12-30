@@ -5,7 +5,7 @@
 (function () {
   const root = document.documentElement;
   const system = window.matchMedia("(prefers-color-scheme: dark)");
-  const PAGE = { light: "#f7f3f5", dark: "#101413" };   /* --color-page in style.css */
+  const PAGE = { light: "#f7f3f5", dark: "#1c2523" };   /* --color-page in style.css */
 
   /* storage can be switched off, and then the choice lasts for one page */
   function saved() {
@@ -21,7 +21,7 @@
     if (btn) btn.setAttribute("aria-pressed", String(theme === "dark"));
   }
 
-  /* the page fades out and back in. Where the browser can't, or the visitor asks
+  /* the new theme fades in over the old. Where the browser can't, or the visitor asks
      for less motion, it simply changes */
   function fade(theme) {
     root.classList.add("is-switching");

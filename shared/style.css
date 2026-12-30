@@ -51,17 +51,17 @@
   color-scheme: light;
 }
 
-/* dark: a neutral near-black page, quiet grounds, and the star's yellow as the
+/* dark: a soft charcoal page, quiet grounds, and the star's yellow as the
    one accent. theme.js sets data-theme. Screen only, so a page always prints
    dark on white. */
 @media screen {
   :root[data-theme="dark"] {
-    --color-page: #101413; --color-ink: #f0ecea; --color-on-ink: #101413;
-    --color-paper-2: #1a201f; --color-paper-3: #262d2b;
-    --color-deep: #0b3d37; --color-bed: #0b3d37;
-    --ground-a: #33283a; --ground-b: #1a3340; --ground-c: #4a1f28; --ground-d: #0b3d37;
-    --ground-about: #241f28; --ground-contact: #181e1d;
-    --live-a: #33283a; --live-b: #1a3340; --live-c: #4a1f28;
+    --color-page: #1c2523; --color-ink: #f0ecea; --color-on-ink: #1c2523;
+    --color-paper-2: #26312e; --color-paper-3: #33403c;
+    --color-deep: #0d4a42; --color-bed: #0d4a42;
+    --ground-a: #43354c; --ground-b: #234252; --ground-c: #5a2833; --ground-d: #0d4a42;
+    --ground-about: #332c39; --ground-contact: #25302d;
+    --live-a: #43354c; --live-b: #234252; --live-c: #5a2833;
     --on-a: #f0ecea; --on-b: #f0ecea; --title-a: #d9c5ce; --title-b: var(--wada-b);
     --color-action: var(--wada-b); --color-action-2: #ffca57; --color-on-action: var(--ink-fixed);
     --color-accent: var(--wada-b); --color-accent-text: var(--wada-b);
@@ -77,14 +77,12 @@
   [data-theme="dark"] .gh-cell.l4 { fill: var(--wada-b); }
 }
 
-/* the old theme fades out to the new page colour, then the new one fades in
-   (theme.js). Nothing else may move meanwhile, or each part would arrive at its
-   own time */
-::view-transition { background: var(--color-page); }
+/* the new theme fades in over the old one (theme.js), which stays whole beneath
+   it, so the page is never empty and the photographs hold still. Nothing else
+   may move meanwhile, or each part would arrive at its own time */
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-::view-transition-old(root) { animation: theme-out 450ms ease-in-out both; }
-::view-transition-new(root) { animation: theme-in 650ms ease-in-out 350ms both; }
-@keyframes theme-out { to { opacity: 0; } }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: theme-in 800ms ease-in-out both; }
 @keyframes theme-in { from { opacity: 0; } }
 .is-switching *, .is-switching *::before, .is-switching *::after { transition: none !important; }
 
