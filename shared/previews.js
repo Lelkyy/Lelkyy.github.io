@@ -9,7 +9,7 @@
 
 (function () {
   const P = {
-    "Drone Strike Map": "/previews/drone-strike-map.jpg",
+    "Drone Strike Map": "/previews/drone-strike-map.jpg?v=2",
     "Penumbra": "/previews/shellfall.jpg",
     "Bach Works Guitar Arranger": "/previews/fuguesplit.jpg",
     "Sheet2Tab": "/previews/sheet2tab.jpg",
