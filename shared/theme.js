@@ -21,7 +21,7 @@
     if (btn) btn.setAttribute("aria-pressed", String(theme === "dark"));
   }
 
-  /* the whole page cross-fades. Where the browser can't, or the visitor asks
+  /* the page fades out and back in. Where the browser can't, or the visitor asks
      for less motion, it simply changes */
   function fade(theme) {
     root.classList.add("is-switching");

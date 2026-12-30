@@ -77,9 +77,15 @@
   [data-theme="dark"] .gh-cell.l4 { fill: var(--wada-b); }
 }
 
-/* one theme fades into the other as a whole (theme.js). Nothing else may move
-   meanwhile, or each part would arrive at its own time */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 600ms; animation-timing-function: ease-in-out; }
+/* the old theme fades out to the new page colour, then the new one fades in
+   (theme.js). Nothing else may move meanwhile, or each part would arrive at its
+   own time */
+::view-transition { background: var(--color-page); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: theme-out 450ms ease-in-out both; }
+::view-transition-new(root) { animation: theme-in 650ms ease-in-out 350ms both; }
+@keyframes theme-out { to { opacity: 0; } }
+@keyframes theme-in { from { opacity: 0; } }
 .is-switching *, .is-switching *::before, .is-switching *::after { transition: none !important; }
 
 /* ---------- base ---------- */
