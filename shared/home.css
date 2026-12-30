@@ -19,8 +19,8 @@
 
 [data-tone="a"] { --ground: var(--ground-a); --on: var(--on-a); }
 [data-tone="b"] { --ground: var(--ground-b); --on: var(--on-b); }
-[data-tone="c"] { --ground: var(--wada-c); --on: var(--on-c); }
-[data-tone="d"] { --ground: var(--wada-d); --on: var(--on-d); }
+[data-tone="c"] { --ground: var(--ground-c); --on: var(--on-c); }
+[data-tone="d"] { --ground: var(--ground-d); --on: var(--on-d); }
 [data-tone] { --line: color-mix(in srgb, var(--on) 32%, transparent); }
 
 .work { background: var(--ground); color: var(--on); --color-focus: var(--on); transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
@@ -36,9 +36,9 @@
   /* here one ground turns into the next, so they are deep shades of the palette,
      all about as dark as the green: only the hue moves and the words stay white */
   .is-live[data-tone] { --on: #ffffff; transition: background-color 1.3s ease-in-out; }
-  .is-live[data-tone="a"] { --ground: #584650; }
-  .is-live[data-tone="b"] { --ground: #4c5224; }
-  .is-live[data-tone="c"] { --ground: #6d2c36; }
+  .is-live[data-tone="a"] { --ground: var(--live-a); }
+  .is-live[data-tone="b"] { --ground: var(--live-b); }
+  .is-live[data-tone="c"] { --ground: var(--live-c); }
   .work > .wrap { padding-top: calc(var(--fall) + var(--space-xl)); }
   .is-live > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(var(--space-xl), 5vw, var(--space-3xl)); align-items: center; }
   .is-live .chooser { display: block; margin-left: calc(-1 * var(--edge)); --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
@@ -116,12 +116,12 @@
 
 /* ---------- about ---------- */
 
-.about { --ground: var(--ground-a); background: var(--ground); color: var(--on-a); --color-focus: var(--on-a); }
+.about { --ground: var(--ground-about); background: var(--ground); color: var(--on-a); --color-focus: var(--on-a); }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--space-xl) clamp(var(--space-xl), 5vw, var(--space-3xl)); align-items: start; padding-block: clamp(var(--space-3xl), 9vw, 128px); }
 .about .portrait { position: relative; max-width: 400px; }
 .about .portrait .dust { inset: -6% -20% -8% -6%; width: 126%; height: 114%; }
 .about .portrait img { width: 100%; aspect-ratio: 1; }
-.about h2 { max-width: 17ch; }
+.about h2 { max-width: 17ch; color: var(--title-a, inherit); }
 .about-text > p { max-width: 60ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; }
 .years { margin-top: var(--space-xl); border-top: 2px solid var(--color-ink); }
 .years > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: var(--space-2xs) var(--space-lg); padding: var(--space-sm) 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
@@ -130,9 +130,9 @@
 
 /* ---------- contact ---------- */
 
-.contact { --ground: var(--ground-b); background: var(--ground); color: var(--on-b); --color-focus: var(--on-b); }
+.contact { --ground: var(--ground-contact); background: var(--ground); color: var(--on-b); --color-focus: var(--on-b); }
 .contact .wrap { padding-block: clamp(var(--space-3xl), 11vw, 160px) clamp(var(--space-2xl), 8vw, var(--space-3xl)); }
-.contact h2 { font-size: clamp(1.75rem, 7.6vw, 7rem); letter-spacing: -0.02em; }
+.contact h2 { color: var(--title-b, inherit); font-size: clamp(1.75rem, 7.6vw, 7rem); letter-spacing: -0.02em; }
 .contact h2 a { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; text-decoration-color: transparent; }
 .contact h2 a:hover { text-decoration-color: currentColor; }
 .contact .actions { align-items: center; margin-top: var(--space-lg); }

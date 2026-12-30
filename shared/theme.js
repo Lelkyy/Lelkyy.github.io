@@ -5,7 +5,7 @@
 (function () {
   const root = document.documentElement;
   const system = window.matchMedia("(prefers-color-scheme: dark)");
-  const PAGE = { light: "#f7f3f5", dark: "#0d1b19" };   /* --color-page in style.css */
+  const PAGE = { light: "#f7f3f5", dark: "#101413" };   /* --color-page in style.css */
 
   /* storage can be switched off, and then the choice lasts for one page */
   function saved() {
@@ -21,9 +21,30 @@
     if (btn) btn.setAttribute("aria-pressed", String(theme === "dark"));
   }
 
+  /* the whole page cross-fades. Where the browser can't, or the visitor asks
+     for less motion, it simply changes */
+  function fade(theme) {
+    root.classList.add("is-switching");
+    let t = null;
+    const done = () => {
+      if (t !== last) return;
+      void root.offsetHeight;   /* settle the new colours before parts may move again */
+      root.classList.remove("is-switching");
+    };
+    if (!document.startViewTransition || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      last = null;
+      apply(theme);
+      return done();
+    }
+    t = last = document.startViewTransition(() => apply(theme));
+    t.ready.catch(() => { /* skipped: the theme still changed */ });
+    t.finished.then(done, done);
+  }
+  let last = null;
+
   apply(saved());
-  system.addEventListener("change", () => apply(saved()));
-  window.addEventListener("storage", (e) => { if (e.key === "theme") apply(e.newValue); });
+  system.addEventListener("change", () => fade(saved()));
+  window.addEventListener("storage", (e) => { if (e.key === "theme") fade(e.newValue); });
 
   document.addEventListener("DOMContentLoaded", () => {
     apply(root.dataset.theme);
@@ -32,7 +53,7 @@
     btn.addEventListener("click", () => {
       const theme = root.dataset.theme === "dark" ? "light" : "dark";
       try { localStorage.setItem("theme", theme); } catch (e) { /* see above */ }
-      apply(theme);
+      fade(theme);
     });
   });
 })();

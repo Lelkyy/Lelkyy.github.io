@@ -7,7 +7,9 @@
   /* Wada no. 338: Grayish Lavender B, Orange Yellow, Carmine Red, Dusky Green */
   --wada-a: #c0a9b3; --wada-b: #fcb315; --wada-c: #a62c37; --wada-d: #004f46;
   --ink-fixed: #0d2925; --page-fixed: #f7f3f5;   /* the same in light and dark: words on a pale colour, playing cards, sheet music */
-  --ground-a: var(--wada-a); --ground-b: var(--wada-b);
+  --ground-a: var(--wada-a); --ground-b: var(--wada-b); --ground-c: var(--wada-c); --ground-d: var(--wada-d);
+  --ground-about: var(--wada-a); --ground-contact: var(--wada-b);
+  --live-a: #584650; --live-b: #4c5224; --live-c: #6d2c36;   /* the projects on a wide window */
   --on-a: var(--ink-fixed); --on-b: var(--ink-fixed); --on-c: #ffffff; --on-d: #ffffff;
   --color-page: var(--page-fixed); --color-ink: var(--ink-fixed); --color-on-ink: #ffffff;
   --color-action: var(--wada-c); --color-action-2: #82202a; --color-on-action: #ffffff;
@@ -49,27 +51,36 @@
   color-scheme: light;
 }
 
-/* dark: the page takes the ink's green, nearly black, and the two pale grounds
-   take the deep shades the projects already use. theme.js sets data-theme.
-   Screen only, so a page always prints dark on white. */
+/* dark: a neutral near-black page, quiet grounds, and the star's yellow as the
+   one accent. theme.js sets data-theme. Screen only, so a page always prints
+   dark on white. */
 @media screen {
   :root[data-theme="dark"] {
-    --color-page: #0d1b19; --color-ink: #f1ecee; --color-on-ink: #0d1b19;
-    --color-paper-2: #162825;
-    --color-paper-3: color-mix(in oklab, var(--wada-a) 18%, var(--color-page));
-    --ground-a: #584650; --ground-b: #4c5224; --on-a: #ffffff; --on-b: #ffffff;
-    --color-action: #b83a46; --color-action-2: #98303b;
-    --color-accent: #e0707a; --color-accent-text: #f39a9f;
+    --color-page: #101413; --color-ink: #f0ecea; --color-on-ink: #101413;
+    --color-paper-2: #1a201f; --color-paper-3: #262d2b;
+    --color-deep: #0b3d37; --color-bed: #0b3d37;
+    --ground-a: #33283a; --ground-b: #1a3340; --ground-c: #4a1f28; --ground-d: #0b3d37;
+    --ground-about: #241f28; --ground-contact: #181e1d;
+    --live-a: #33283a; --live-b: #1a3340; --live-c: #4a1f28;
+    --on-a: #f0ecea; --on-b: #f0ecea; --title-a: #d9c5ce; --title-b: var(--wada-b);
+    --color-action: var(--wada-b); --color-action-2: #ffca57; --color-on-action: var(--ink-fixed);
+    --color-accent: var(--wada-b); --color-accent-text: var(--wada-b);
     color-scheme: dark;
   }
+  html[data-theme="dark"] { scrollbar-color: var(--color-muted) var(--color-page); }
   /* drawings on white paper: multiplied into a dark page they would vanish */
   [data-theme="dark"] .paper-fig img { mix-blend-mode: normal; }
   [data-theme="dark"] .project-card .pv img:is([src*="fuguesplit"], [src*="sheet2tab"]) { background: #ffffff; mix-blend-mode: normal; }
-  [data-theme="dark"] .gh-cell.l1 { fill: #584650; }
-  [data-theme="dark"] .gh-cell.l2 { fill: #8c7681; }
-  [data-theme="dark"] .gh-cell.l3 { fill: var(--wada-a); }
+  [data-theme="dark"] .gh-cell.l1 { fill: #5c4718; }
+  [data-theme="dark"] .gh-cell.l2 { fill: #94701a; }
+  [data-theme="dark"] .gh-cell.l3 { fill: #c99118; }
   [data-theme="dark"] .gh-cell.l4 { fill: var(--wada-b); }
 }
+
+/* one theme fades into the other as a whole (theme.js). Nothing else may move
+   meanwhile, or each part would arrive at its own time */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 600ms; animation-timing-function: ease-in-out; }
+.is-switching *, .is-switching *::before, .is-switching *::after { transition: none !important; }
 
 /* ---------- base ---------- */
 
@@ -107,7 +118,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-ink); }
 .btn:active { transform: translateY(1px); }
 .btn.primary { background: var(--color-action); border-color: var(--color-action); color: var(--color-accent-ink); }
-.btn.primary:hover { background: var(--color-action-2); border-color: var(--color-action-2); color: var(--color-on-deep); }
+.btn.primary:hover { background: var(--color-action-2); border-color: var(--color-action-2); color: var(--color-accent-ink); }
 .btn.small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 .deep .btn:not(.primary):hover { background: var(--color-page); border-color: var(--color-page); color: var(--color-ink); }
@@ -288,7 +299,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .egg { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); width: 124px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer; }
 .egg-stack { position: absolute; inset: 0; }
-.egg-card { position: absolute; display: flex; flex-direction: column; justify-content: space-between; width: 38px; height: 54px; padding: var(--space-2xs); border: 1px solid var(--color-page); border-radius: var(--radius-card); background: var(--color-action); color: transparent; font-family: var(--font-display); font-size: 0.75rem; line-height: 1; transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.egg-card { position: absolute; display: flex; flex-direction: column; justify-content: space-between; width: 38px; height: 54px; padding: var(--space-2xs); border: 1px solid var(--color-page); border-radius: var(--radius-card); background: var(--wada-c); color: transparent; font-family: var(--font-display); font-size: 0.75rem; line-height: 1; transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .egg-suit { text-align: center; font-size: 1rem; }
 .egg.is-dealt .egg-card { border-color: var(--ink-fixed); background: #ffffff; color: var(--ink-fixed); }
 .egg.is-dealt .egg-card.red { color: var(--wada-c); }
