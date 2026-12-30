@@ -4,8 +4,8 @@
 .durak {
   --card-w: 76px;
   --card-h: 108px;
-  --card-face: var(--color-paper-2);
-  --card-ink: var(--color-ink);
+  --card-face: #ffffff;
+  --card-ink: var(--night);
   --card-red: var(--wada-c);
   --card-back: var(--wada-c);
   position: relative;
@@ -103,7 +103,7 @@
 .card.back {
   background: var(--card-back);
   border-color: var(--card-back);
-  box-shadow: inset 0 0 0 4px var(--card-back), inset 0 0 0 5px var(--color-page);
+  box-shadow: inset 0 0 0 4px var(--card-back), inset 0 0 0 5px var(--linen);
 }
 
 /* trump marker: a thin box inset in the card */
@@ -303,7 +303,7 @@
   z-index: 8;
   display: grid;
   place-items: center;
-  background: color-mix(in oklab, var(--color-ink) 82%, transparent);
+  background: color-mix(in oklab, var(--night) 82%, transparent);
   animation: rise 0.3s ease both;
 }
 

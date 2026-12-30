@@ -17,8 +17,8 @@
 
 /* ---------- projects: each has its own ground ---------- */
 
-[data-tone="a"] { --ground: var(--wada-a); --on: var(--on-a); }
-[data-tone="b"] { --ground: var(--wada-b); --on: var(--on-b); }
+[data-tone="a"] { --ground: var(--ground-a); --on: var(--on-a); }
+[data-tone="b"] { --ground: var(--ground-b); --on: var(--on-b); }
 [data-tone="c"] { --ground: var(--wada-c); --on: var(--on-c); }
 [data-tone="d"] { --ground: var(--wada-d); --on: var(--on-d); }
 [data-tone] { --line: color-mix(in srgb, var(--on) 32%, transparent); }
@@ -116,7 +116,7 @@
 
 /* ---------- about ---------- */
 
-.about { --ground: var(--wada-a); background: var(--ground); color: var(--on-a); --color-focus: var(--on-a); }
+.about { --ground: var(--ground-a); background: var(--ground); color: var(--on-a); --color-focus: var(--on-a); }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--space-xl) clamp(var(--space-xl), 5vw, var(--space-3xl)); align-items: start; padding-block: clamp(var(--space-3xl), 9vw, 128px); }
 .about .portrait { position: relative; max-width: 400px; }
 .about .portrait .dust { inset: -6% -20% -8% -6%; width: 126%; height: 114%; }
@@ -130,7 +130,7 @@
 
 /* ---------- contact ---------- */
 
-.contact { --ground: var(--wada-b); background: var(--ground); color: var(--on-b); --color-focus: var(--on-b); }
+.contact { --ground: var(--ground-b); background: var(--ground); color: var(--on-b); --color-focus: var(--on-b); }
 .contact .wrap { padding-block: clamp(var(--space-3xl), 11vw, 160px) clamp(var(--space-2xl), 8vw, var(--space-3xl)); }
 .contact h2 { font-size: clamp(1.75rem, 7.6vw, 7rem); letter-spacing: -0.02em; }
 .contact h2 a { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; text-decoration-color: transparent; }
