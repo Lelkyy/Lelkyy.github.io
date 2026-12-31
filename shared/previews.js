@@ -19,7 +19,7 @@
     "MoveGrade": "/previews/movegrade.jpg?3",
     "Triton Trails": "/previews/triton-trails.jpg?v=2",
     "Advent of Code 2025": "/previews/advent-of-code-2025.jpg",
-    "Durak": "/previews/durak.jpg?v=2",
+    "Durak": "/previews/durak.jpg?v=3",
     "Yavalath & Pentalath": "/previews/yavalath.jpg",
     "Project Euler": "/previews/project-euler.jpg?v=2",
     "Shooting scores": "/previews/shooting-scores.jpg",

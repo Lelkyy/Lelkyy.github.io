@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
-    <link rel="stylesheet" href="/shared/style.css?v=120" />
-    <link rel="stylesheet" href="/shared/durak.css?v=120" />
+    <link rel="stylesheet" href="/shared/style.css?v=121" />
+    <link rel="stylesheet" href="/shared/durak.css?v=121" />
 </head>
 
 <body>
@@ -59,30 +59,32 @@
 
         <section class="page-body">
             <div class="wrap">
-                <div class="lobby" id="lobby">
-                    <div class="lobby-col">
-                        <h2>Host</h2>
-                        <p>Open a table, then send the code or link.</p>
-                        <button class="btn primary" id="btn-host" type="button">Open a table</button>
-                        <div class="room-code" id="room-code" hidden>
-                            <strong id="code-text"></strong>
-                            <button class="btn small" id="btn-copy" type="button">Copy link</button>
+                <div class="durak deep waiting" id="lobby">
+                    <div class="lobby">
+                        <div class="lobby-col">
+                            <h2>Host</h2>
+                            <p>Open a table, then send the code or link</p>
+                            <button class="btn primary" id="btn-host" type="button">Open a table</button>
+                            <div class="room-code" id="room-code" hidden>
+                                <strong id="code-text"></strong>
+                                <button class="btn small" id="btn-copy" type="button">Copy link</button>
+                            </div>
                         </div>
+                        <div class="lobby-col">
+                            <h2>Join</h2>
+                            <p><label for="join-code">Enter the six-character code you were sent</label></p>
+                            <form id="join-form" class="join-form">
+                                <input id="join-code" class="join-input" type="text" autocomplete="off" spellcheck="false"
+                                    maxlength="6" autocapitalize="none" />
+                                <button class="btn" type="submit">Sit down</button>
+                            </form>
+                        </div>
+                        <p class="lobby-status" id="lobby-status" aria-live="polite"></p>
                     </div>
-                    <div class="lobby-col">
-                        <h2>Join</h2>
-                        <p>Enter the six-letter code you were sent.</p>
-                        <form id="join-form" class="join-form">
-                            <input id="join-code" class="join-input" type="text" autocomplete="off" spellcheck="false"
-                                maxlength="6" placeholder="code" aria-label="Table code" />
-                            <button class="btn" type="submit">Sit down</button>
-                        </form>
-                    </div>
-                    <p class="lobby-status" id="lobby-status" aria-live="polite"></p>
+                    <div class="hand" aria-hidden="true"><div class="fan" style="--n: 6"><span class="card" style="--x: 0; --y: 4; --i: -2.5"></span><span class="card" style="--x: 0; --y: 4; --i: -1.5"></span><span class="card" style="--x: 0; --y: 4; --i: -0.5"></span><span class="card" style="--x: 0; --y: 4; --i: 0.5"></span><span class="card" style="--x: 0; --y: 4; --i: 1.5"></span><span class="card" style="--x: 0; --y: 4; --i: 2.5"></span></div></div>
                 </div>
                 <div class="online-head" id="online-head" hidden>
-                    <span id="turn-text" aria-live="polite"></span>
-                    <span id="peer-text"></span>
+                    <span id="peer-text" aria-live="polite"></span>
                 </div>
                 <div class="durak" id="durak" data-deferred hidden></div>
             </div>
@@ -107,7 +109,8 @@
 
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script src="/shared/durak-sfx.js"></script>
-    <script src="/durak-online/durak-online.js"></script>
+    <script src="/shared/durak-table.js?v=1"></script>
+    <script src="/durak-online/durak-online.js?v=2"></script>
     <script src="/shared/dust.js?v=120"></script>
     <script src="/shared/nav.js?v=120"></script>
 </body>

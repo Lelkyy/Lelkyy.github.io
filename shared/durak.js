@@ -1,8 +1,6 @@
 /* Durak - 36-card Russian card game, you against the machine.
  *
- * Deliberately wordless: ranks and suits carry the state, two icon buttons
- * carry the only two decisions a player ever makes (take the table, or end
- * the bout). Nothing here writes a sentence to the screen.
+ * The rules and the machine's play are here; durak-table.js draws the table.
  *
  * Rules implemented: trump from the bottom of the deck; attacker leads,
  * defender must beat with a higher card of the same suit or any trump (a
@@ -18,18 +16,16 @@
  * and never past six cards on the table. The machine transfers too.
  */
 
-const SUITS = [
-  { s: "♠", red: false }, // spades
-  { s: "♣", red: false }, // clubs
-  { s: "♥", red: true },  // hearts
-  { s: "♦", red: true },  // diamonds
-];
+const SUITS = ["♠", "♣", "♥", "♦"];
 const RANKS = ["6", "7", "8", "9", "10", "J", "Q", "K", "A"];
 const HAND = 6;
 
 let G = null;
 
 /* ---------- helpers ---------- */
+
+/* a move made after a pause, dropped if the cards have been dealt again */
+const later = (fn, ms) => { const deal = G; setTimeout(() => { if (G === deal) fn(); }, ms); };
 
 const val = (c) => RANKS.indexOf(c.r);
 const isTrump = (c) => c.s === G.trump.s;
@@ -42,7 +38,7 @@ function beats(def, atk) {
 
 function makeDeck() {
   const d = [];
-  SUITS.forEach((su) => RANKS.forEach((r) => d.push({ r, s: su.s, red: su.red })));
+  SUITS.forEach((s) => RANKS.forEach((r) => d.push({ r, s })));
   for (let i = d.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [d[i], d[j]] = [d[j], d[i]];
@@ -121,7 +117,7 @@ function newGame() {
   G.youAttack = lowest(G.you) <= lowest(G.foe);
 
   render();
-  if (!G.youAttack) setTimeout(foeAttack, 620);
+  if (!G.youAttack) later(foeAttack, 620);
 }
 
 function refill() {
@@ -169,7 +165,7 @@ function endBout(taken) {
 
   if (checkOver()) { sfx(G.over === "win" ? "win" : "lose"); return render(); }
   render();
-  if (!G.youAttack) setTimeout(foeAttack, 560);
+  if (!G.youAttack) later(foeAttack, 560);
 }
 
 /* ---------- the opponent ---------- */
@@ -224,10 +220,12 @@ function foeDefend() {
     atk.defence = pick;
   }
   sfx("beat");
-  G.busy = false;
+  /* nothing more can be added: the round ends itself, and only once */
+  const full = G.table.length >= HAND || !G.foe.length;
+  G.busy = full;
   render();
 
-  if (G.table.length >= HAND || !G.foe.length) setTimeout(() => endBout(false), 520);
+  if (full) later(() => { G.busy = false; endBout(false); }, 520);
 }
 
 /* ---------- your moves ---------- */
@@ -254,22 +252,22 @@ function playCard(i) {
 
   if (G.youAttack) {
     G.table.push({ attack: c, defence: null });
-    render();
     G.busy = true;
-    setTimeout(foeDefend, 620);
+    render();
+    later(foeDefend, 620);
   } else if (canTransfer(c, G.foe)) {
     // Same rank, nothing beaten yet: the bout is theirs now.
     G.table.push({ attack: c, defence: null });
     G.youAttack = true;
-    render();
     G.busy = true;
-    setTimeout(foeDefend, 620);
+    render();
+    later(foeDefend, 620);
   } else {
     unbeaten()[0].defence = c;
     render();
     if (unbeaten().length) return; // more to answer before they may add
     // Opponent may add another card to the bout.
-    setTimeout(() => {
+    later(() => {
       if (G.over) return;
       const ranks = tableRanks();
       const more = G.foe.filter((x) => ranks.has(x.r));
@@ -290,193 +288,28 @@ function youDone() {
   endBout(false);
 }
 
-/* ---------- rendering ---------- */
+/* ---------- the table ---------- */
 
-function cardEl(c, opts = {}) {
-  const el = document.createElement("div");
-  el.className = "card " + (c.red ? "red" : "black");
-  if (isTrump(c)) el.classList.add("trump");
-  if (opts.cls) el.classList.add(opts.cls);
-
-  const top = document.createElement("div");
-  top.className = "pip";
-  top.textContent = c.r + c.s;
-
-  const mid = document.createElement("div");
-  mid.className = "suit-lg";
-  mid.textContent = c.s;
-
-  const foot = document.createElement("div");
-  foot.className = "pip foot";
-  foot.textContent = c.r + c.s;
-
-  el.appendChild(top);
-  el.appendChild(mid);
-  el.appendChild(foot);
-  return el;
-}
-
-function backEl() {
-  const el = document.createElement("div");
-  el.className = "card back";
-  return el;
-}
-
-function icon(paths, size = 22) {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("width", size);
-  svg.setAttribute("height", size);
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("fill", "none");
-  svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2");
-  svg.setAttribute("stroke-linecap", "round");
-  svg.setAttribute("stroke-linejoin", "round");
-  paths.forEach((d) => {
-    const p = document.createElementNS(ns, "path");
-    p.setAttribute("d", d);
-    svg.appendChild(p);
-  });
-  return svg;
-}
+const MACHINE = { are: "The machine is", lead: "The machine leads", may: "The machine may", hold: "The machine holds" };
+let table = null;
 
 function render() {
   const root = document.getElementById("durak");
   if (!root || !G) return;
-  root.textContent = "";
-
-  const board = document.createElement("div");
-  board.className = "durak-board";
-
-  /* opponent hand, face down */
-  const foeRow = document.createElement("div");
-  foeRow.className = "durak-row opponent";
-  G.foe.forEach(() => foeRow.appendChild(backEl()));
-  board.appendChild(foeRow);
-
-  /* middle: deck, table, discard */
-  const mid = document.createElement("div");
-  mid.className = "durak-side";
-
-  const stack = document.createElement("div");
-  stack.className = "deck-stack";
-  if (G.deck.length) {
-    const under = cardEl(G.trump, { cls: "trump-under" });
-    stack.appendChild(under);
-    const top = backEl();
-    top.classList.add("deck-top");
-    stack.appendChild(top);
-    const n = document.createElement("div");
-    n.className = "deck-count";
-    n.textContent = G.deck.length;
-    stack.appendChild(n);
-  } else {
-    const t = cardEl(G.trump, { cls: "trump-under" });
-    t.classList.add("dimmed");
-    stack.appendChild(t);
-  }
-  mid.appendChild(stack);
-
-  const table = document.createElement("div");
-  table.className = "durak-table";
-  const open = unbeaten();
-  G.table.forEach((p) => {
-    const pair = document.createElement("div");
-    pair.className = "pair open";
-    if (!p.defence && !G.youAttack && open[0] === p) pair.classList.add("target");
-    const a = cardEl(p.attack, { cls: "attack" });
-    pair.appendChild(a);
-    if (p.defence) pair.appendChild(cardEl(p.defence, { cls: "defence" }));
-    table.appendChild(pair);
+  if (!table) table = DurakTable(root);
+  const open = unbeaten().length;
+  table.draw({
+    trump: G.trump, deck: G.deck.length, foe: G.foe.length, table: G.table, hand: G.you, discard: G.discard,
+    leading: G.youAttack,
+    plays: G.you.map((c, i) => (playable(c) ? i : -1)).filter((i) => i >= 0),
+    onPlay: playCard,
+    canPass: !G.youAttack && G.you.some((c) => canTransfer(c, G.foe)),
+    take: !G.over && !G.youAttack && !G.busy && open ? youTake : null,
+    done: !G.over && G.youAttack && !G.busy && G.table.length && !open ? youDone : null,
+    deal: newGame,
+    over: G.over,
+    them: MACHINE,
   });
-  mid.appendChild(table);
-
-  const disc = document.createElement("div");
-  disc.className = "discard-pile";
-  if (G.discard) {
-    const d = backEl();
-    d.style.transform = "rotate(-7deg)";
-    disc.appendChild(d);
-  }
-  mid.appendChild(disc);
-  board.appendChild(mid);
-
-  /* your hand */
-  const mine = document.createElement("div");
-  mine.className = "durak-row mine";
-  G.you.forEach((c, i) => {
-    const el = cardEl(c);
-    if (playable(c)) {
-      el.classList.add("playable");
-      el.tabIndex = 0;
-      el.setAttribute("role", "button");
-      el.setAttribute("aria-label", c.r + " " + c.s);
-      el.addEventListener("click", () => playCard(i));
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          playCard(i);
-        }
-      });
-    } else {
-      el.classList.add("dimmed");
-    }
-    mine.appendChild(el);
-  });
-  board.appendChild(mine);
-
-  root.appendChild(board);
-
-  /* two icon controls, plus a reset */
-  const ctl = document.createElement("div");
-  ctl.className = "durak-controls";
-
-  // take the table (defender only)
-  const take = document.createElement("button");
-  take.className = "durak-btn";
-  take.appendChild(icon(["M12 4v12", "M6 12l6 6 6-6", "M4 20h16"]));
-  take.disabled = G.over || G.youAttack || G.busy || !unbeaten().length;
-  take.setAttribute("aria-label", "take");
-  take.addEventListener("click", youTake);
-  ctl.appendChild(take);
-
-  // end the bout (attacker only, once everything is beaten)
-  const done = document.createElement("button");
-  done.className = "durak-btn primary";
-  done.appendChild(icon(["M5 13l4 4L19 7"]));
-  done.disabled = G.over || !G.youAttack || G.busy || !G.table.length || !!unbeaten().length;
-  done.setAttribute("aria-label", "done");
-  done.addEventListener("click", youDone);
-  ctl.appendChild(done);
-
-  // deal again
-  const again = document.createElement("button");
-  again.className = "durak-btn";
-  again.appendChild(icon(["M3 12a9 9 0 1 0 3-6.7", "M3 4v5h5"]));
-  again.setAttribute("aria-label", "deal");
-  again.addEventListener("click", newGame);
-  ctl.appendChild(again);
-
-  root.appendChild(ctl);
-
-  /* outcome, as a stamp of suits rather than a sentence */
-  if (G.over) {
-    const stamp = document.createElement("div");
-    stamp.className = "durak-stamp";
-    const mark = document.createElement("div");
-    mark.className = "mark" + (G.over === "win" ? " win" : "");
-    if (G.over === "win") {
-      mark.textContent = "♠♥♦♣";
-    } else if (G.over === "lose") {
-      mark.textContent = "☠";
-    } else {
-      mark.textContent = "=";
-    }
-    stamp.appendChild(mark);
-    stamp.addEventListener("click", newGame);
-    root.appendChild(stamp);
-  }
 }
 
 /* The board now lives behind the card stack in the corner (see egg.js), so it

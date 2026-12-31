@@ -16,11 +16,7 @@
 
 (function () {
   const FACES = [
-    { r: "6", s: "♦", red: true },
-    { r: "9", s: "♠", red: false },
-    { r: "J", s: "♥", red: true },
-    { r: "Q", s: "♣", red: false },
-    { r: "K", s: "♦", red: true },
+    [6, 3], [3, 0], [5, 2], [6, 1], [7, 3], // queen of diamonds, 9 of spades, jack of hearts, queen of clubs, king of diamonds
   ];
 
   function build() {
@@ -32,16 +28,16 @@
     const panel = document.getElementById("durak-panel");
     const closeBtn = panel && panel.querySelector(".panel-close");
 
-    const cards = FACES.map((f, i) => {
-      const c = document.createElement("div");
-      c.className = "egg-card" + (f.red ? " red" : "");
-      const top = document.createElement("span");
-      top.className = "egg-pip";
-      top.textContent = f.r + f.s;
-      const mid = document.createElement("span");
-      mid.className = "egg-suit";
-      mid.textContent = f.s;
-      c.append(top, mid);
+    /* the faces are only fetched when someone reaches for the stack */
+    const fetchFaces = () => { new Image().src = "/shared/durak-deck.webp"; };
+    egg.addEventListener("pointerenter", fetchFaces, { once: true });
+    egg.addEventListener("focus", fetchFaces, { once: true });
+
+    const cards = FACES.map(([x, y]) => {
+      const c = document.createElement("span");
+      c.className = "egg-card";
+      c.style.setProperty("--x", x);
+      c.style.setProperty("--y", y);
       stack.appendChild(c);
       return c;
     });

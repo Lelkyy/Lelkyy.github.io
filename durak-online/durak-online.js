@@ -12,12 +12,7 @@
  */
 
 (function () {
-  const SUITS = [
-    { s: "♠", red: false },
-    { s: "♣", red: false },
-    { s: "♥", red: true },
-    { s: "♦", red: true },
-  ];
+  const SUITS = ["♠", "♣", "♥", "♦"];
   const RANKS = ["6", "7", "8", "9", "10", "J", "Q", "K", "A"];
   const HAND = 6;
 
@@ -51,7 +46,7 @@
 
   function newState() {
     const deck = [];
-    SUITS.forEach((su) => RANKS.forEach((r) => deck.push({ r, s: su.s, red: su.red })));
+    SUITS.forEach((s) => RANKS.forEach((r) => deck.push({ r, s })));
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -78,7 +73,7 @@
   function legal(S, p) {
     const hand = S.hands[p];
     const out = { cards: [], take: false, done: false };
-    if (S.over) return out;
+    if (S.over !== null) return out;
     const def = other(S.attacker);
     if (p === S.attacker) {
       const open = unbeaten(S).length;
@@ -202,13 +197,13 @@
   function host() {
     const code = makeCode();
     $("btn-host").disabled = true;
-    status("opening…");
+    status("Opening the table…");
     peer = newPeer(peerId(code));
     peer.on("open", () => {
       me = 0;
       $("code-text").textContent = code;
       $("room-code").hidden = false;
-      status("waiting for the other player");
+      status("Waiting for the other player");
       history.replaceState(null, "", "#" + code);
     });
     peer.on("connection", (c) => {
@@ -221,21 +216,21 @@
         begin();
       });
     });
-    peer.on("error", (e) => { status("could not open: " + e.type); $("btn-host").disabled = false; });
+    peer.on("error", (e) => { status("The table wouldn’t open: " + e.type); $("btn-host").disabled = false; });
   }
 
   function join(code) {
     code = code.trim().toLowerCase();
-    if (code.length !== 6) return status("a code is six characters");
-    status("finding the table…");
+    if (code.length !== 6) return status("A code has six characters");
+    status("Finding the table…");
     peer = newPeer();
     peer.on("open", () => {
       conn = peer.connect(peerId(code), { reliable: true });
       me = 1;
       wire();
-      conn.on("open", () => status("seated - waiting for the deal"));
+      conn.on("open", () => status("You’re in, waiting for the deal"));
     });
-    peer.on("error", (e) => status(e.type === "peer-unavailable" ? "no table with that code" : "connection failed: " + e.type));
+    peer.on("error", (e) => status(e.type === "peer-unavailable" ? "No table has that code" : "The connection failed: " + e.type));
   }
 
   function send(msg) { if (conn && conn.open) conn.send(msg); }
@@ -256,29 +251,30 @@
     conn.on("data", (msg) => {
       if (msg.t === "state") { S = msg.S; begin(); render(); }
       else if (msg.t === "move" && me === 0) {
-        const err = apply(S, 1, msg.m);
-        if (err) send({ t: "nope", err });
+        apply(S, 1, msg.m); // a move that isn't allowed changes nothing
         send({ t: "state", S });
         render();
       }
       else if (msg.t === "again" && me === 0) { redeal(); send({ t: "state", S }); render(); }
-      else if (msg.t === "nope") { $("turn-text").textContent = msg.err; }
     });
-    conn.on("close", () => { $("peer-text").textContent = "the other player left"; });
-    conn.on("error", () => { $("peer-text").textContent = "connection lost"; });
+    conn.on("close", () => { $("peer-text").textContent = "The other player left"; });
+    conn.on("error", () => { $("peer-text").textContent = "The connection dropped"; });
   }
 
   function begin() {
+    const first = !$("lobby").hidden;
     $("lobby").hidden = true;
     $("online-head").hidden = false;
     $("durak").hidden = false;
-    $("peer-text").textContent = me === 0 ? "you dealt" : "they dealt";
+    $("peer-text").textContent = me === 0 ? "You dealt" : "They dealt";
     render();
+    /* whoever came by link is still at the top of the page */
+    if (first) $("online-head").scrollIntoView();
   }
 
   /* my move: the host applies it directly, the guest proposes it */
   function move(m) {
-    if (!S || S.over) return;
+    if (!S || S.over !== null) return;
     if (me === 0) {
       const err = apply(S, 0, m);
       if (err) return;
@@ -304,37 +300,7 @@
     else send({ t: "again" });
   }
 
-  /* ---------- rendering (the same board as durak.js, from my seat) ---------- */
-
-  function cardEl(c, cls) {
-    const el = document.createElement("div");
-    el.className = "card " + (c.red ? "red" : "black") + (cls ? " " + cls : "");
-    if (isTrump(S, c)) el.classList.add("trump");
-    ["pip", "suit-lg", "pip foot"].forEach((k, i) => {
-      const d = document.createElement("div");
-      d.className = k;
-      d.textContent = i === 1 ? c.s : c.r + c.s;
-      el.appendChild(d);
-    });
-    return el;
-  }
-
-  function backEl() {
-    const el = document.createElement("div");
-    el.className = "card back";
-    return el;
-  }
-
-  function icon(paths) {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("width", 22); svg.setAttribute("height", 22);
-    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
-    paths.forEach((d) => { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); svg.appendChild(p); });
-    return svg;
-  }
+  /* ---------- the table, from my seat ---------- */
 
   /* sounds come from the difference between the last state drawn and this one */
   let lastSeen = null;
@@ -350,117 +316,29 @@
     if (S.table.length > prev.table) return sfx.play();
   }
 
+  const FRIEND = { are: "They’re", lead: "They lead", may: "They may", hold: "They hold" };
+  let table = null;
+
   function render() {
     const root = $("durak");
     if (!root || !S) return;
     soundFor(S);
-    root.textContent = "";
-    const L = legal(S, me);
-    const foe = other(me);
-    const iAttack = S.attacker === me;
-
-    const board = document.createElement("div");
-    board.className = "durak-board";
-
-    const foeRow = document.createElement("div");
-    foeRow.className = "durak-row opponent";
-    S.hands[foe].forEach(() => foeRow.appendChild(backEl()));
-    board.appendChild(foeRow);
-
-    const mid = document.createElement("div");
-    mid.className = "durak-side";
-    const stack = document.createElement("div");
-    stack.className = "deck-stack";
-    const under = cardEl(S.trump, "trump-under");
-    if (!S.deck.length) under.classList.add("dimmed");
-    stack.appendChild(under);
-    if (S.deck.length) {
-      const top = backEl(); top.classList.add("deck-top"); stack.appendChild(top);
-      const n = document.createElement("div"); n.className = "deck-count"; n.textContent = S.deck.length; stack.appendChild(n);
-    }
-    mid.appendChild(stack);
-
-    const table = document.createElement("div");
-    table.className = "durak-table";
-    const open = unbeaten(S);
-    S.table.forEach((p) => {
-      const pair = document.createElement("div");
-      pair.className = "pair open";
-      if (!p.defence && !iAttack && open[0] === p) pair.classList.add("target");
-      pair.appendChild(cardEl(p.attack, "attack"));
-      if (p.defence) pair.appendChild(cardEl(p.defence, "defence"));
-      table.appendChild(pair);
+    if (!table) table = DurakTable(root);
+    const L = legal(S, me), foe = other(me), leading = S.attacker === me;
+    table.draw({
+      trump: S.trump, deck: S.deck.length, foe: S.hands[foe].length, table: S.table, hand: S.hands[me], discard: S.discard,
+      leading,
+      plays: L.cards,
+      onPlay: (i) => move({ t: "card", i }),
+      canPass: !leading && S.hands[me].some((c) => canTransfer(S, c, S.hands[foe])),
+      take: L.take ? () => move({ t: "take" }) : null,
+      done: L.done ? () => move({ t: "done" }) : null,
+      deal: again,
+      over: S.over === null ? null : S.over === "draw" ? "draw" : S.over === me ? "win" : "lose",
+      them: FRIEND,
     });
-    mid.appendChild(table);
-
-    const disc = document.createElement("div");
-    disc.className = "discard-pile";
-    if (S.discard) { const d = backEl(); d.style.transform = "rotate(-7deg)"; disc.appendChild(d); }
-    mid.appendChild(disc);
-    board.appendChild(mid);
-
-    const mine = document.createElement("div");
-    mine.className = "durak-row mine";
-    S.hands[me].forEach((c, i) => {
-      const el = cardEl(c);
-      if (L.cards.includes(i)) {
-        el.classList.add("playable");
-        el.tabIndex = 0;
-        el.setAttribute("role", "button");
-        el.setAttribute("aria-label", c.r + " " + c.s);
-        el.addEventListener("click", () => move({ t: "card", i }));
-        el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); move({ t: "card", i }); } });
-      } else el.classList.add("dimmed");
-      mine.appendChild(el);
-    });
-    board.appendChild(mine);
-    root.appendChild(board);
-
-    const ctl = document.createElement("div");
-    ctl.className = "durak-controls";
-    const take = document.createElement("button");
-    take.className = "durak-btn";
-    take.appendChild(icon(["M12 4v12", "M6 12l6 6 6-6", "M4 20h16"]));
-    take.disabled = !L.take;
-    take.setAttribute("aria-label", "take");
-    take.addEventListener("click", () => move({ t: "take" }));
-    ctl.appendChild(take);
-    const done = document.createElement("button");
-    done.className = "durak-btn primary";
-    done.appendChild(icon(["M5 13l4 4L19 7"]));
-    done.disabled = !L.done;
-    done.setAttribute("aria-label", "done");
-    done.addEventListener("click", () => move({ t: "done" }));
-    ctl.appendChild(done);
-    const redo = document.createElement("button");
-    redo.className = "durak-btn";
-    redo.appendChild(icon(["M3 12a9 9 0 1 0 3-6.7", "M3 4v5h5"]));
-    redo.setAttribute("aria-label", "deal again");
-    redo.addEventListener("click", again);
-    ctl.appendChild(redo);
-    root.appendChild(ctl);
-
     /* the running score, once there is one */
-    if (S.score && (S.score[0] || S.score[1])) {
-      $("peer-text").textContent = "you " + S.score[me] + ", them " + S.score[foe];
-    }
-
-    /* whose move, in words - this page is allowed them */
-    const t = $("turn-text");
-    if (S.over !== null) t.textContent = S.over === "draw" ? "a draw" : S.over === me ? "you are out - they are the durak" : "you are the durak";
-    else if (iAttack) t.textContent = open.length ? "they are defending" : S.table.length ? "add a card, or end the bout" : "your lead";
-    else t.textContent = open.length ? (L.cards.some((i) => canTransfer(S, S.hands[me][i], S.hands[foe])) ? "beat it, transfer it, or take" : "beat it, or take") : "they may add";
-
-    if (S.over !== null) {
-      const stamp = document.createElement("div");
-      stamp.className = "durak-stamp";
-      const mark = document.createElement("div");
-      mark.className = "mark" + (S.over === me ? " win" : "");
-      mark.textContent = S.over === "draw" ? "=" : S.over === me ? "♠♥♦♣" : "☠";
-      stamp.appendChild(mark);
-      stamp.addEventListener("click", again);
-      root.appendChild(stamp);
-    }
+    if (S.score && (S.score[0] || S.score[1])) $("peer-text").textContent = "You " + S.score[me] + ", them " + S.score[foe];
   }
 
   /* ---------- lobby ---------- */
@@ -469,7 +347,7 @@
   $("join-form").addEventListener("submit", (e) => { e.preventDefault(); join($("join-code").value); });
   $("btn-copy").addEventListener("click", () => {
     const url = location.origin + location.pathname + "#" + $("code-text").textContent;
-    navigator.clipboard && navigator.clipboard.writeText(url).then(() => status("link copied - send it over"));
+    navigator.clipboard && navigator.clipboard.writeText(url).then(() => status("Link copied, now send it over"));
   });
 
   const fromHash = location.hash.replace("#", "");

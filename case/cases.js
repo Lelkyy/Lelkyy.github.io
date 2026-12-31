@@ -41,7 +41,7 @@ const CASES = {
     facts: [["Role", "Solo"], ["Stack", "Python, PyQt6, OpenGL"], ["Released", "itch.io"]],
   },
   "durak": {
-    picture: "A table open, a bout in progress.",
+    picture: "A round under way, played with the Russian satin deck.",
     sections: [
       ["What it is", "Durak with thirty-six cards, trumps from the bottom of the deck, and the last player holding cards loses. Two ways to play: against the machine, behind the stack of cards in the corner of the projects page, or against a friend on the online table."],
       ["Transfers", "Both games play perevodnoy durak. A defender who hasn't beaten anything yet may lay a card of the same rank beside the attack and hand the whole bout back. That works only while everything on the table is unbeaten, the other side has enough cards to answer, and there are fewer than six cards down. The machine transfers when it can."],

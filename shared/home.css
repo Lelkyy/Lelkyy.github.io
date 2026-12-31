@@ -132,7 +132,6 @@
 
 .research .photo { min-height: clamp(460px, 92svh, 880px); }
 .research .photo img { object-position: 50% 30%; -webkit-mask-image: linear-gradient(transparent, var(--color-ink) 16%, var(--color-ink) 84%, transparent); mask-image: linear-gradient(transparent, var(--color-ink) 16%, var(--color-ink) 84%, transparent); }
-.research .plate { padding-bottom: 0; border-radius: 0; }
 .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) clamp(var(--space-xl), 5vw, var(--space-3xl)); padding-block: var(--space-xl) clamp(var(--space-3xl), 9vw, 128px); }
 .papers article { border-top: 2px solid var(--color-ink); padding-top: var(--space-md); }
 .papers p { max-width: 54ch; margin: var(--space-sm) 0 var(--space-lg); }
