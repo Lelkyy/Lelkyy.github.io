@@ -70,15 +70,6 @@ const CASES = {
     ],
     facts: [["Role", "Lead, team of three"], ["Stack", "TypeScript, React, MapLibre, Vite, GTFS, Vitest"]],
   },
-  "sheet2tab": {
-    picture: "A page of notation read into tablature for two guitars.",
-    sections: [
-      ["What it is", "Give it a PDF of a score and it hands back classical-guitar tablature under the notation, with an editor for the bars it misreads. It also transcribes from a recording or a video of a page, and can split the music between two, three or four guitars."],
-      ["How it works", "PyMuPDF reads the page, and a staff and note reader turns the pixels into pitches and durations. A fingering pass then chooses strings and frets, a tuning that reaches the bass, and a capo if one helps. Output is engraved with LilyPond when it is installed and a built-in engraver when it isn't, and can be exported as MusicXML or MIDI."],
-      ["Hearing it", "The editor plays the arrangement back and marks the moment being played in the tablature. A wrong pitch is far easier to hear than to see, so playback turned out to be the quickest way to find the reader's mistakes."],
-    ],
-    facts: [["Role", "Solo"], ["Stack", "Python, PyMuPDF, MusicXML, LilyPond"]],
-  },
   "yt-grab": {
     picture: "The Download tab: a playlist URL, mp3 at 192 kbps, first ten items.",
     sections: [

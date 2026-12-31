@@ -129,18 +129,6 @@ const projects = [
     links: [{ name: "source", url: "https://github.com/Lelkyy/Yagi-rifle-code" }],
   },
   {
-    title: "Sheet2Tab",
-    cat: "software",
-    status: "wip",
-    caption:
-      "Give it a PDF of a score and it hands back classical-guitar tablature under the notation, with an editor for the bars it misreads. Also transcribes from a recording or a video of a page.",
-    tags: ["Python", "PyMuPDF", "MusicXML"],
-    links: [
-      { name: "example output", url: "/Documentation/sheet2tab_example.pdf", title: "Sheet2Tab example output" },
-      { name: "source", url: "https://github.com/Lelkyy/Sheet2Tab" },
-    ],
-  },
-  {
     title: "Yavalath & Pentalath",
     cat: "software",
     caption:

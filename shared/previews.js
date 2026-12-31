@@ -14,7 +14,6 @@
     "Drone Strike Map": "/previews/drone-strike-map.jpg?v=4",
     "Penumbra": "/previews/penumbra.png",
     "Bach Works Guitar Arranger": "/previews/bach.jpg",
-    "Sheet2Tab": "/previews/sheet2tab.jpg",
     "Chess Vision Bot": "/previews/chess-vision-bot.jpg",
     "YT Grab": "/previews/yt-grab.jpg",
     "MoveGrade": "/previews/movegrade.jpg?3",
