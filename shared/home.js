@@ -40,17 +40,17 @@
     else window.addEventListener("load", () => setTimeout(next, HOLD));
   })();
 
-  /* ---------- the projects: a list, and the one you picked ---------- */
+  /* ---------- the projects: a list, and the one you picked ----------
+     The main six, and the four after them with the picture on the other side. */
 
-  (function chooser() {
-    const work = document.getElementById("work");
+  function chooser(work) {
     const links = Array.from(work.querySelectorAll(".chooser a"));
     const items = Array.from(work.querySelectorAll(".work-item"));
     const screen = work.querySelector(".screen");
     const wide = window.matchMedia("(min-width: 961px)");
     let on = 0, pick = 0, drawn = false;
 
-    /* on a wide window all six pictures share one frame, so one can blow away
+    /* on a wide window all the pictures share one frame, so one can blow away
        into the next. On a phone each project keeps its own picture. */
     const pictures = items.map((x) => x.querySelector("img"));
     const homes = items.map((x) => x.querySelector("figure"));
@@ -122,7 +122,8 @@
         pictures.forEach((p) => Dust.load(p));
       });
     } else homes.forEach((h, i) => Dust.arrive(h, () => pictures[i]));
-  })();
+  }
+  ["work", "more"].forEach((id) => chooser(document.getElementById(id)));
 
   /* ---------- the address ---------- */
 

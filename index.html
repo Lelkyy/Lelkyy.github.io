@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bespoke-slab@800&f[]=switzer@400,600&display=swap" />
     <link rel="stylesheet" href="/shared/style.css?v=120" />
-    <link rel="stylesheet" href="/shared/home.css?v=120" />
+    <link rel="stylesheet" href="/shared/home.css?v=121" />
 </head>
 
 <body class="home">
@@ -153,18 +153,67 @@
             </div>
         </section>
 
-        <section class="more" aria-labelledby="more-title">
+        <section class="more" id="more" data-tone="d" aria-labelledby="more-title">
             <div class="wrap">
-                <div>
+                <div class="panels">
+                    <div class="screen" data-dust data-driven data-edge="0.015 0.04 0.08 0.03"></div>
+                    <article class="work-item" id="yagi" data-tone="d">
+                        <h3>Yagi-Uda radar</h3>
+                        <figure style="--ratio: 1.7778" data-dust data-driven data-edge="0.015 0.04 0.08 0.03"><img src="/previews/yagi-uda-radar.jpg" alt="A long wooden Yagi-Uda antenna with a Raspberry Pi and battery strapped to its stock, laid across a bed" width="960" height="540" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
+                            <p class="what">Built after CanSat, to find how far away something is by radio. The antenna works; the ranging is still to come.</p>
+                            <dl><div><dt>Built with</dt><dd>Raspberry Pi, RF transceivers, Python</dd></div></dl>
+                            <div class="actions">
+                                <a class="btn" href="/case/?p=yagi-uda-radar">The story</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="work-item" id="yavalath" data-tone="c">
+                        <h3>Yavalath</h3>
+                        <figure style="--ratio: 1.3333" data-dust data-driven data-edge="0.015 0.04 0.08 0.03"><img src="/previews/yavalath.jpg" alt="A hexagonal Yavalath board part-way through a game, with red, white and black counters" width="800" height="600" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
+                            <p class="what">Yavalath and its sister game Pentalath, with a computer opponent. In Yavalath four in a row wins, but three in a row loses.</p>
+                            <dl><div><dt>Built with</dt><dd>Python</dd></div><div><dt>For</dt><dd>A Level coursework</dd></div></dl>
+                            <div class="actions">
+                                <a class="btn" href="/case/?p=yavalath-pentalath">How it plays</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="work-item" id="durak" data-tone="b">
+                        <h3>Durak</h3>
+                        <figure style="--ratio: 1.7778" data-dust data-driven data-edge="0.015 0.04 0.08 0.03"><img src="/previews/durak.jpg?v=2" alt="A game of Durak under way: the ace of hearts and king of clubs beating two eights, with four cards left in hand" width="1600" height="900" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
+                            <p class="what">Open a table, send a friend the code and play. The game runs browser to browser, so there is no server and no account.</p>
+                            <dl><div><dt>Built with</dt><dd>JavaScript, WebRTC</dd></div></dl>
+                            <div class="actions">
+                                <a class="btn" href="/durak-online/">Open a table</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="work-item" id="euler" data-tone="a">
+                        <h3>Project Euler</h3>
+                        <figure style="--ratio: 1.7778" data-dust data-driven data-edge="0.015 0.04 0.08 0.03"><img src="/previews/project-euler.jpg?v=2" alt="Leonhard Euler in a white wig and a striped green robe, looking to one side, painted by Jakob Emanuel Handmann" width="1090" height="613" loading="lazy" decoding="async" /></figure>
+                        <div class="item-text">
+                            <p class="what">Maths puzzles that need a program to answer. Every solution is there as I wrote it, and runs on the page.</p>
+                            <dl><div><dt>Built with</dt><dd>Python, Pyodide</dd></div></dl>
+                            <div class="actions">
+                                <a class="btn" href="/practice/euler/">Run the solutions</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="side">
                     <h2 id="more-title">Radios, puzzles and board games</h2>
+                    <nav class="chooser" aria-labelledby="more-title">
+                        <ol>
+                            <li><a href="#yagi"><b>Yagi-Uda radar</b><span>A 14.5 dBi antenna on a Raspberry Pi</span></a></li>
+                            <li><a href="#yavalath"><b>Yavalath</b><span>Two hex board games for A Level</span></a></li>
+                            <li><a href="#durak"><b>Durak</b><span>The Russian card game, with a friend online</span></a></li>
+                            <li><a href="#euler"><b>Project Euler</b><span>69 problems solved in Python</span></a></li>
+                        </ol>
+                    </nav>
                     <a class="btn" href="/projects/">See all 13 projects</a>
                 </div>
-                <ul>
-                    <li><a href="/case/?p=yagi-uda-radar"><b>Yagi-Uda radar</b><span>A 14.5 dBi antenna on a Raspberry Pi, built after CanSat. The antenna works; the ranging is still to come.</span></a></li>
-                    <li><a href="/case/?p=yavalath-pentalath"><b>Yavalath</b><span>Two hex board games with a computer opponent, written for A Level.</span></a></li>
-                    <li><a href="/durak-online/"><b>Durak</b><span>The Russian card game, played browser to browser with no server.</span></a></li>
-                    <li><a href="/practice/euler/"><b>Project Euler</b><span>69 problems solved in Python. Every solution runs on the page.</span></a></li>
-                </ul>
             </div>
         </section>
 
@@ -241,7 +290,7 @@
         </div>
     </footer>
     <script src="/shared/dust.js?v=120"></script>
-    <script src="/shared/home.js?v=120"></script>
+    <script src="/shared/home.js?v=121"></script>
     <script src="/shared/nav.js?v=120"></script>
 </body>
 

@@ -2,7 +2,7 @@
  * a photo of the hardware, or the plot from the paper. Nothing drawn or
  * generated, except that Penumbra has its own cover from itch.io, and Euler
  * and Bach have their portraits. Files live
- * in previews/ (JPEG, at most 960 px wide; the pixel-art cover is a PNG).
+ * in previews/ (JPEG, at most 1600 px wide; the pixel-art cover is a PNG).
  *
  * script.js asks for a preview by project title; a title with no entry gets
  * the hatched placeholder, which is the honest answer until there is a real
@@ -19,9 +19,9 @@
     "MoveGrade": "/previews/movegrade.jpg?3",
     "Triton Trails": "/previews/triton-trails.jpg?v=2",
     "Advent of Code 2025": "/previews/advent-of-code-2025.jpg",
-    "Durak": "/previews/durak.jpg",
+    "Durak": "/previews/durak.jpg?v=2",
     "Yavalath & Pentalath": "/previews/yavalath.jpg",
-    "Project Euler": "/previews/project-euler.jpg",
+    "Project Euler": "/previews/project-euler.jpg?v=2",
     "Shooting scores": "/previews/shooting-scores.jpg",
     "Aimtrainer": "/previews/aimtrainer.jpg",
     "Yagi-Uda radar": "/previews/yagi-uda-radar.jpg",
