@@ -62,7 +62,7 @@
   }
 
   const ENDS = {
-    lose: ["You’re the durak", "It’s Russian for fool"],
+    lose: ["DURAK"],
     win: ["You’re out of cards", "So the other side is the durak, which is Russian for fool"],
     draw: ["A draw", "You both ran out, so nobody is the fool"],
   };
@@ -157,7 +157,8 @@
       bout.dataset.n = v.table.length;
       if (v.over) {
         const end = make("div", "end"), words = make("div");
-        words.append(make("h3", "", ENDS[v.over][0]), make("p", "", ENDS[v.over][1]));
+        words.append(make("h3", "", ENDS[v.over][0]));
+        if (ENDS[v.over][1]) words.append(make("p", "", ENDS[v.over][1]));
         if (v.over !== "draw") {
           const fool = put(make("div", "card fool"), { x: 1, y: 4 });
           fool.setAttribute("role", "img");
