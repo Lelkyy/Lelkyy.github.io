@@ -22,7 +22,7 @@ const CASES = {
     facts: [["Role", "Solo"], ["Stack", "JavaScript, Chrome MV3, Stockfish 16 WASM, chess.js"]],
   },
   "fuguesplit": {
-    picture: "The opening of BWV 544, Prelude and Fugue in B minor, split across the guitars.",
+    picture: "Bach in 1748, painted by Elias Gottlob Haussmann.",
     sections: [
       ["How it works", "A fugue is already written as independent lines, so the program never has to split chords. It walks the piece in time order and, at every new note, solves a small assignment problem to decide which part takes it. The cost favours parts that move by step, keeps Guitar I on top, avoids cutting off a held note and follows the source's own track layout where there is one. The pedal line goes straight to the bass."],
       ["As many players as it takes", "The band grows with the music. If a note arrives while every player is busy, a guitar is added and the piece is dealt out again. BWV 582 opens in three voices and later stacks five over the pedal."],
@@ -60,7 +60,7 @@ const CASES = {
     facts: [["Role", "Solo"], ["Stack", "Python, PyQt5, python-chess, C++"], ["Source", "private until it is finished"]],
   },
   "triton-trails": {
-    picture: "A walk from Geisel Library to WLH 2001: five minutes, with the entrance to use and the room on the second floor.",
+    picture: "A walk from Geisel Library to WLH 2001: five minutes, ending at the door to use, with the room on the second floor.",
     sections: [
       ["What it does", "Pick a start and a destination, or add your classes from the Fall 2026 schedule, and it plans the trip on foot, step-free, by bike, by Spin scooter or by transit. For your next class it gives a leave-by time, and for a whole day it shows each walk between classes and whether the gap is long enough. Press Start for turn-by-turn directions that follow your GPS and re-route when you go off course."],
       ["How routing works", "Routes come from a time-dependent A* search over a graph built from OpenStreetMap, plus the courtyards, plazas and building-side walks traced from UC San Diego's surveyed ground plan. Each mode has its own speeds and preferences. Bikes keep to bike paths and ride with traffic, scooters slow to 8 mph on shared paths and are walked where Spin bans them, and a walk only cuts across a lawn when it saves real time. Transit runs on the campus shuttle, MTS bus and Blue Line trolley timetables from their GTFS feeds."],
