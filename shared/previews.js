@@ -1,6 +1,7 @@
 /* Previews: one real picture per project - a screenshot of the thing running,
  * a photo of the hardware, or the plot from the paper. Nothing drawn or
- * generated. Files live in previews/ (JPEG, at most 960 px wide).
+ * generated, except that Penumbra has its own cover from itch.io. Files live
+ * in previews/ (JPEG, at most 960 px wide; the pixel-art cover is a PNG).
  *
  * script.js asks for a preview by project title; a title with no entry gets
  * the hatched placeholder, which is the honest answer until there is a real
@@ -10,7 +11,7 @@
 (function () {
   const P = {
     "Drone Strike Map": "/previews/drone-strike-map.jpg?v=4",
-    "Penumbra": "/previews/shellfall.jpg",
+    "Penumbra": "/previews/penumbra.png",
     "Bach Works Guitar Arranger": "/previews/fuguesplit.jpg",
     "Sheet2Tab": "/previews/sheet2tab.jpg",
     "Chess Vision Bot": "/previews/chess-vision-bot.jpg",

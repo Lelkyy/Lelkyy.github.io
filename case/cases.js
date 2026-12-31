@@ -32,7 +32,7 @@ const CASES = {
     facts: [["Role", "Solo"], ["Stack", "Python, PyGuitarPro, mido, MuseScore"], ["Library", "3,445 arrangements"]],
   },
   "penumbra": {
-    picture: "Day one of the campaign: the guns are laid, the first flotilla is in range.",
+    picture: "The cover from its itch.io page.",
     sections: [
       ["What it is", "A coastal-defence game. You hold a fortress against a campaign of named capital ships; you place the guns yourself, mark what to hit, and the enemy keeps sailing. Released on itch.io."],
       ["How it is built", "Python, PyQt6 and OpenGL, with the ships, the fortress and the sea drawn as sprites and the campaign scripted as a sequence of named engagements. A field manual inside the game explains the guns; a field-commands screen lets you give orders between salvos."],
