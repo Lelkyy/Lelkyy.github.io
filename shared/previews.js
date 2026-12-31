@@ -15,7 +15,7 @@
     "Sheet2Tab": "/previews/sheet2tab.jpg",
     "Chess Vision Bot": "/previews/chess-vision-bot.jpg",
     "YT Grab": "/previews/yt-grab.jpg",
-    "MoveGrade": "/previews/movegrade.jpg?2",
+    "MoveGrade": "/previews/movegrade.jpg?3",
     "Triton Trails": "/previews/triton-trails.jpg",
     "Advent of Code 2025": "/previews/advent-of-code-2025.jpg",
     "Durak": "/previews/durak.jpg",
