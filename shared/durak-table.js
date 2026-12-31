@@ -1,6 +1,5 @@
 /* The Durak table. Both games, against the machine and against a friend, hand
- * it the state of play and it lays the cards out, says whose move it is, and
- * carries each card from where it was to where it is now.
+ * it the state of play and it lays the cards out and carries each card from where it was to where it is now.
  *
  *   const table = DurakTable(root);
  *   table.draw({ trump, deck, foe, table, hand, plays, onPlay, discard,
@@ -44,7 +43,8 @@
   }
   const back = (vars) => put(make("div", "card"), Object.assign({ x: 0, y: 4 }, vars));
 
-  /* whose move it is, and what can be done about it */
+  /* whose move it is and what can be done about it, for screen readers only:
+     on the table itself, the cards you can play are the ones standing proud */
   function say(v) {
     const open = v.table.filter((p) => !p.defence);
     if (v.over) return "";
@@ -127,16 +127,14 @@
       /* the far side: the deck with the trump under it, their hand, the pile */
       deck.textContent = "";
       const under = Math.ceil((v.deck - 1) / 5);
-      if (v.deck) {
-        const t = face(v.trump);
-        t.classList.add("trump");
-        delete t.dataset.card;
-        deck.append(t);
-        for (let k = 0; k < under; k++) deck.append(back({ k }));
-      }
-      const note = make("p", "note");
-      note.append(make("b", "", cap(SUIT[v.trump.s]) + " are trumps"), v.deck ? v.deck + " left" : "The deck is gone");
-      deck.append(note);
+      const t = face(v.trump);
+      t.classList.add("trump");
+      t.setAttribute("aria-label", cap(SUIT[v.trump.s]) + " are trumps");
+      delete t.dataset.card;
+      deck.append(t);
+      for (let k = 0; k < under; k++) deck.append(back({ k }));
+      if (v.deck) deck.append(make("p", "note", v.deck + " left"));
+      /* once it has been drawn, the trump stays as a faded reminder of the suit */
       deck.classList.toggle("is-gone", !v.deck);
 
       foe.replaceChildren(...Array.from({ length: v.foe }, (_, i) => back({ i: i - (v.foe - 1) / 2 })));
@@ -209,10 +207,9 @@
       }
 
       if (!still.matches && root.offsetWidth) {
-        const pack = middle(deck.querySelector(".card") || deck), them = middle(foe), pile = middle(heap);
+        const pack = middle(deck.querySelector(".card")), them = middle(foe), pile = middle(heap);
         const size = (foe.querySelector(".card") || heap).offsetWidth || pack.w;
         them.w = pile.w = size;
-        if (!deck.querySelector(".card")) pack.w = size;
         const fresh = !last || v.deck > last.deck;
         let k = 0;
         root.querySelectorAll("[data-card]").forEach((el) => {
