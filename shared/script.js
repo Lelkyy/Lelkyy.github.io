@@ -15,7 +15,7 @@ const projects = [
   {
     title: "Drone Strike Map",
     cat: "software",
-    status: "live",
+    status: "down",
     featured: true,
     caption:
       "Every reported drone and missile strike in the Russia-Ukraine war, day by day, with the outlet behind each figure. 51 sources in 3 languages, read every 30 minutes, and a public API.",
@@ -282,7 +282,7 @@ function linkEl(link) {
   return a;
 }
 
-const STATUS_LABEL = { live: "live", wip: "in progress", old: "early", placeholder: "placeholder" };
+const STATUS_LABEL = { live: "live", wip: "in progress", old: "early", placeholder: "placeholder", down: "Server currently down, because I’m broke" };
 
 /* the project's one real picture */
 function previewEl(p) {
@@ -345,6 +345,7 @@ function projectCard(p) {
   if (p.status === "wip") top.appendChild(el("span", "status", STATUS_LABEL.wip));
   body.appendChild(top);
   body.appendChild(el("p", "caption", p.caption));
+  if (p.status === "down") body.appendChild(el("p", "down", STATUS_LABEL.down));
   body.appendChild(el("p", "made", p.tags.join(", ")));
   card.appendChild(body);
 
