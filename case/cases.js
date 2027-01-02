@@ -120,10 +120,10 @@ const CASES = {
   "yagi-uda-radar": {
     picture: "The 14.5 dBi Yagi-Uda on the bench.",
     sections: [
-      ["What it is", "A 14.5 dBi Yagi-Uda antenna feeding RF transceivers off a Raspberry Pi 3 to range a target. The antenna works and the ranging doesn't yet."],
+      ["What it is", "A secondary surveillance radar (SSR) built around a 14.5 dBi Yagi-Uda antenna. A Raspberry Pi 3 runs the RF transceivers, and the range is 20 km."],
       ["Where it came from", "CanSat. The telemetry link on the satellite was the first antenna I built, and this one came afterwards to do the job properly."],
     ],
-    facts: [["Role", "Solo"], ["Stack", "Raspberry Pi, RF transceivers, Python"]],
+    facts: [["Role", "Solo"], ["Range", "20 km"], ["Stack", "Raspberry Pi, RF transceivers, Python"]],
   },
   "neural-scaling-laws": {
     picture: "The compute efficiency frontier from the paper: loss against compute, one curve per model.",

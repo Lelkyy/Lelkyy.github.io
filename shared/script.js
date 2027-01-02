@@ -124,7 +124,7 @@ const projects = [
     cat: "hardware",
     status: "wip",
     caption:
-      "A 14.5 dBi Yagi-Uda feeding RF transceivers off a Raspberry Pi 3 to range a target. The antenna works and the ranging doesn't yet.",
+      "A handheld radar with a range of 20 km, for tracking aerial targets. I built it from scratch around a 14.5 dBi Yagi-Uda antenna.",
     tags: ["Raspberry Pi", "RF", "antenna"],
     links: [{ name: "source", url: "https://github.com/Lelkyy/Yagi-rifle-code" }],
   },
